@@ -2,6 +2,7 @@ import {
   assertDefined,
   assertNonNull,
   isNumericType,
+  isTypedArray,
 } from '@h5web/shared/guards';
 import { H5T_CLASS, H5T_ORDER } from '@h5web/shared/h5t';
 import {
@@ -18,6 +19,7 @@ import {
   bitfieldType,
   buildEntityPath,
   compoundOrCplxType,
+  cplxType,
   enumOrBoolType,
   floatType,
   getNameFromPath,
@@ -286,7 +288,31 @@ function parseDType(metadata: Metadata): DType {
     return arrayType(parseDType(array_type), array_type.shape);
   }
 
+  if (h5tClass === H5T_CLASS.COMPLEX) {
+    // Real and imaginary components are floats of half the size
+    const endianness = metadata.littleEndian ? H5T_ORDER.LE : H5T_ORDER.BE;
+    return cplxType(floatType(size * 4, endianness));
+  }
+
   return unknownType();
+}
+
+/* h5wasm reads native complex values as flat arrays of interleaved components,
+ * which need pairing up into `[real, imag]` tuples. */
+export function pairComplex(value: unknown, metadata: Metadata): unknown {
+  if (
+    metadata.type !== H5T_CLASS.COMPLEX ||
+    !(isTypedArray(value) || Array.isArray(value))
+  ) {
+    return value;
+  }
+
+  const pairs = Array.from({ length: value.length / 2 }, (_, i): unknown[] => [
+    value[2 * i],
+    value[2 * i + 1],
+  ]);
+
+  return metadata.shape?.length === 0 ? pairs[0] : pairs;
 }
 /* eslint-enable @typescript-eslint/no-unsafe-enum-comparison */
 
@@ -302,7 +328,7 @@ export function readSelectedValue(
   selection: string | undefined,
 ): unknown {
   if (!selection) {
-    return h5wDataset.value;
+    return pairComplex(h5wDataset.value, h5wDataset.metadata);
   }
 
   const { shape } = h5wDataset;
@@ -317,7 +343,10 @@ export function readSelectedValue(
     return [Number(member), Number(member) + 1];
   });
 
-  const slicedValue = h5wDataset.slice(ranges);
+  const slicedValue = pairComplex(
+    h5wDataset.slice(ranges),
+    h5wDataset.metadata,
+  );
 
   /* h5wasm unwraps scalar slices inconsistently - e.g. it does so for opaque
    * datasets but not for compound, vlen, etc. */

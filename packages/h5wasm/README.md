@@ -147,7 +147,7 @@ return:
 
 `@h5web/h5wasm` is capable of identifying and requesting the plugins supported
 by the
-[`h5wasm-plugins@0.3.0`](https://github.com/h5wasm/h5wasm-plugins/tree/v0.3.0)
+[`h5wasm-plugins@0.4.0`](https://github.com/h5wasm/h5wasm-plugins/tree/v0.4.0)
 package: `blosc`, `blosc2`, `bshuf`, `bz2`, `jpeg`, `lz4`, `lzf`, `zfp`, `zstd`,
 `bitround`, `bitgroom`.
 

@@ -7,6 +7,7 @@ import {
   getAvailableFileName,
   initH5Wasm,
   mountWorkerFS,
+  pairComplex,
   parseEntity,
   PLUGINS_FOLDER,
   readSelectedValue,
@@ -72,7 +73,8 @@ async function getAttrValue(
   path: string,
   attrName: string,
 ): Promise<unknown> {
-  return new Attribute(fileId, path, attrName).json_value;
+  const attr = new Attribute(fileId, path, attrName);
+  return pairComplex(attr.json_value, attr.metadata);
 }
 
 async function getDescendantPaths(
