@@ -1,4 +1,3 @@
-import { type NumArray } from '@h5web/shared/vis-models';
 import {
   type BufferAttribute,
   InstancedInterleavedBuffer,
@@ -9,9 +8,7 @@ import { LineGeometry as ThreeLineGeometry } from 'three/addons/lines/LineGeomet
 import { type H5WebGeometry } from '../models';
 import { createBufferAttr, Z_OUT } from '../utils';
 import { type LineGeometryParams } from './lineGeometry';
-import { evalHermite, getPchipSlopes } from './pchipUtils';
-
-const SEGMENTS_PER_PIXEL = 4;
+import { computeHermite, getPchipSlopes, getSegmentCounts } from './pchipUtils';
 
 class LinePchipGeometry extends ThreeLineGeometry implements H5WebGeometry {
   private readonly xs: Float64Array;
@@ -76,28 +73,12 @@ class LinePchipGeometry extends ThreeLineGeometry implements H5WebGeometry {
       for (let segment = 0; segment < count; segment++) {
         for (const t of [segment / count, (segment + 1) / count]) {
           const x = xs[index] + t * (xs[index + 1] - xs[index]);
-          const y = evalHermite(xs, ys, slopes, index, t);
+          const y = computeHermite(xs, ys, slopes, index, t);
           positions.setXYZ(posIndex++, x, y, 0);
         }
       }
     }
   }
-}
-
-function getSegmentCounts(xs: NumArray, ys: NumArray): Uint32Array {
-  const counts = new Uint32Array(Math.max(xs.length - 1, 0));
-
-  for (let index = 0; index < counts.length; index++) {
-    const dx = Math.abs(xs[index + 1] - xs[index]);
-    const dy = Math.abs(ys[index + 1] - ys[index]);
-
-    // Intervals with a non-finite end have no segments
-    if (Number.isFinite(dx) && Number.isFinite(dy)) {
-      counts[index] = dx !== 0 ? Math.ceil(dx * SEGMENTS_PER_PIXEL) : 1;
-    }
-  }
-
-  return counts;
 }
 
 export default LinePchipGeometry;

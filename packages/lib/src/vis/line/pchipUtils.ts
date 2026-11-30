@@ -78,7 +78,7 @@ function getPchipEndSlope(
  * Unit-interval formula, with slopes scaled by the interval's width:
  * https://en.wikipedia.org/wiki/Cubic_Hermite_spline#Unit_interval_(0,_1)
  */
-export function evalHermite(
+export function computeHermite(
   xs: NumArray,
   ys: NumArray,
   slopes: NumArray,
@@ -95,4 +95,23 @@ export function evalHermite(
   const h11 = t ** 3 - t ** 2;
 
   return h00 * p0 + h10 * m0 + h01 * p1 + h11 * m1;
+}
+
+const SEGMENTS_PER_PIXEL = 4;
+
+// Number of segments per interval
+export function getSegmentCounts(xs: NumArray, ys: NumArray): Uint32Array {
+  const counts = new Uint32Array(Math.max(xs.length - 1, 0));
+
+  for (let index = 0; index < counts.length; index++) {
+    const dx = Math.abs(xs[index + 1] - xs[index]);
+    const dy = Math.abs(ys[index + 1] - ys[index]);
+
+    // Intervals with a non-finite end have no segments
+    if (Number.isFinite(dx) && Number.isFinite(dy)) {
+      counts[index] = dx !== 0 ? Math.ceil(dx * SEGMENTS_PER_PIXEL) : 1;
+    }
+  }
+
+  return counts;
 }
