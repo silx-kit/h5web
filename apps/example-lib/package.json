@@ -13,15 +13,18 @@
   },
   "dependencies": {
     "@h5web/lib": "workspace:*",
+    "@react-three/fiber": "9.8.2",
     "modern-normalize": "3.0.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "0.186.0"
   },
   "devDependencies": {
     "@esrf/eslint-config": "4.0.4",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "0.186.0",
     "@vitejs/plugin-react": "6.2.1",
     "eslint": "10.13.0",
     "sonda": "0.14.0",
