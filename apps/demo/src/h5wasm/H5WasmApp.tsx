@@ -1,4 +1,4 @@
-import { App } from '@h5web/app';
+import { App, enableBigIntSerialization } from '@h5web/app';
 import { H5WasmBufferProvider, H5WasmLocalFileProvider } from '@h5web/h5wasm';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { useState } from 'react';
@@ -10,6 +10,8 @@ import { type RemoteFile } from './models';
 import { getPlugin } from './plugin-utils';
 
 const DEVTOOLS = import.meta.env.VITE_QUERY_DEVTOOLS === 'true';
+
+enableBigIntSerialization(); // for `ScalarVis` and `MetadataViewer`
 
 function H5WasmApp() {
   const [searchParams] = useSearchParams();

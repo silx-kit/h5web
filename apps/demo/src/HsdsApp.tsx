@@ -4,6 +4,7 @@ import {
   assertStr,
   buildBasicAuthHeader,
   createBasicFetcher,
+  enableBigIntSerialization,
   HsdsProvider,
 } from '@h5web/app';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
@@ -18,6 +19,8 @@ const PASSWORD = import.meta.env.VITE_HSDS_PASSWORD;
 const SUBDOMAIN = import.meta.env.VITE_HSDS_SUBDOMAIN;
 const FALLBACK_DOMAIN = import.meta.env.VITE_HSDS_FALLBACK_DOMAIN;
 const DEVTOOLS = import.meta.env.VITE_QUERY_DEVTOOLS === 'true';
+
+enableBigIntSerialization(); // for `ScalarVis` and `MetadataViewer`
 
 function HsdsApp() {
   assertEnvVar(URL, 'VITE_HSDS_URL');

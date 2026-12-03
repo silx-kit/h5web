@@ -1,4 +1,9 @@
-import { App, assertEnvVar, H5GroveProvider } from '@h5web/app';
+import {
+  App,
+  assertEnvVar,
+  enableBigIntSerialization,
+  H5GroveProvider,
+} from '@h5web/app';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { useSearchParams } from 'wouter';
 
@@ -7,6 +12,8 @@ import { getFeedbackURL } from './utils';
 const URL = import.meta.env.VITE_H5GROVE_URL;
 const FILEPATH = import.meta.env.VITE_H5GROVE_FALLBACK_FILEPATH;
 const DEVTOOLS = import.meta.env.VITE_QUERY_DEVTOOLS === 'true';
+
+enableBigIntSerialization(); // for `ScalarVis` and `MetadataViewer`
 
 function H5GroveApp() {
   assertEnvVar(URL, 'VITE_H5GROVE_URL');
