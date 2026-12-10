@@ -1,11 +1,10 @@
-name: Deploy Storybook
+name: Deploy
 
 on:
   workflow_dispatch:
   push:
-    tags:
-      - v*
-      - '!v*-beta.*'
+    branches:
+      - main
 
 jobs:
   build:
@@ -21,13 +20,16 @@ jobs:
       - name: Install ⚙️
         uses: ./.github/actions/install
 
+      - name: Build demo 🛠️
+        run: pnpm build
+
       - name: Build Storybook 🛠️
-        run: pnpm build:storybook
+        run: pnpm build:storybook -o ../demo/dist/docs
 
       - name: Upload artifacts
         uses: actions/upload-pages-artifact@v4
         with:
-          path: 'apps/storybook/build'
+          path: 'apps/demo/dist'
 
   deploy:
     needs: build

@@ -35,7 +35,7 @@ H5Web's component library, which includes the main visualization components
 blocks (`VisCanvas`, `ColorBar`, etc.)
 
 The library is documented in a Storybook site accessible at
-https://h5web-docs.panosc.eu.
+https://h5web.panosc.eu/docs/.
 
 Some examples of usage of `@h5web/lib`:
 

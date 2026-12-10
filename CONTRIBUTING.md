@@ -121,8 +121,16 @@ this problem in the form of the
 
 ### Icon set
 
-H5Web uses the [Feather icon set](https://react-icons.netlify.com/#/icons/fi).
-Icons can be imported as React components from `react-icons/fi`.
+H5Web uses the [Feather](https://react-icons.github.io/react-icons/icons/fi/)
+and [Material Design](https://react-icons.github.io/react-icons/icons/md/) icon
+sets. Always import individual icons as React components from `react-icons/fi`
+and `react-icons/md`:
+
+```tsx
+import { FiSearch } from 'react-icons/fi';
+
+<FiSearch />;
+```
 
 ### CSS Modules
 
@@ -507,15 +515,12 @@ Here is the summarised workflow:
 
 ## Deployment
 
-- The project's `main` branch is continuously deployed to
-  https://h5web.panosc.eu/ with [Netlify](https://www.netlify.com/).
-- The component library's Storybook documentation site is deployed to GitHub
-  Pages on every release: https://h5web-docs.panosc.eu
+The `demo` project and Storybook documentation site are deployed to GitHub
+Pages, at https://h5web.panosc.eu/ and https://h5web.panosc.eu/docs/
+respectively.
 
-> Note that the version of pnpm that Netlify installs by default is outdated and
-> incompatible with this monorepo. We use the
-> [`packageManager` entry](https://docs.netlify.com/configure-builds/manage-dependencies/#pnpm)
-> in the root `package.json` to specify a more recent version.
+Deployment is performed via GitHub Actions on every push to the `main` branch.
+It's also possible to trigger the `deploy.yml` workflow manually.
 
 ## Release process
 

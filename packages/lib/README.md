@@ -1,6 +1,6 @@
 # H5Web Visualization Components
 
-[![Docs](https://img.shields.io/website?down_message=offline&label=docs&up_message=online&url=https%3A%2F%2Fh5web-docs.panosc.eu%2F)](https://h5web-docs.panosc.eu/)
+[![Docs](https://img.shields.io/website?down_message=offline&label=docs&up_message=online&url=https%3A%2F%2Fh5web.panosc.eu%2Fdocs%2F)](https://h5web.panosc.eu/docs/)
 [![Version](https://img.shields.io/npm/v/@h5web/lib)](https://www.npmjs.com/package/@h5web/lib)
 
 [H5Web](https://github.com/silx-kit/h5web) is a collection of React components
@@ -18,7 +18,7 @@ components are **not tied to HDF5** and can be used to visualize data from any
 source.
 
 For more information, visit the
-[Storybook documentation site](https://h5web-docs.panosc.eu/).
+[Storybook documentation site](https://h5web.panosc.eu/docs/).
 
 ## Prerequisites
 

@@ -381,7 +381,7 @@ Compute and update a state on every React Three Fiber frame. Useful to re-render
 The hook accepts a callback, which:
 
 - receives the `camera` object;
-- should compute and return a state based on the camera's current scale and position (typically using camera-based [context](https://h5web-docs.panosc.eu/?path=/story/context--page) utilities).
+- should compute and return a state based on the camera's current scale and position (typically using camera-based [context](https://h5web.panosc.eu/docs/?path=/story/context--page) utilities).
 
 ```ts
 useCameraState<T>(
@@ -477,7 +477,7 @@ useDrag(opts: UseDragOpts): UseDragState
 ```
 
 The hook is typically coupled with a state, as demonstrated below. For a concrete implementation example,
-see the [_SvgElement/Draggable_](https://h5web-docs.panosc.eu/?path=/story/building-blocks-svgelement--draggable) story.
+see the [_SvgElement/Draggable_](https://h5web.panosc.eu/docs/?path=/story/building-blocks-svgelement--draggable) story.
 
 ```ts
 const [position, setPosition] = useState(() => new Vector3(0, 0));
@@ -511,13 +511,13 @@ useUpdateGeometry(lineGeometry, { skipUpdates: !visible });
 The following built-in geometry classes are available and can be used as examples for
 writing your own geometries:
 
-- `LineGeometry`, used in [`Line`](https://h5web-docs.panosc.eu/?path=/docs/building-blocks-line--docs)
-- `LineConstantGeometry`, used in [`Line`](https://h5web-docs.panosc.eu/?path=/docs/building-blocks-line--docs) with constant interpolation
-- `GlyphsGeometry`, used in [`Glyphs`](https://h5web-docs.panosc.eu/?path=/docs/building-blocks-glyphs--docs)
-- `ErrorBarsGeometry`, used in [`ErrorBars`](https://h5web-docs.panosc.eu/?path=/docs/building-blocks-errorbars--docs)
-- `ErrorCapsGeometry`, used in [`ErrorBars`](https://h5web-docs.panosc.eu/?path=/docs/building-blocks-errorbars--docs)
-- `ScatterPointsGeometry`, used in [`ScatterPoints`](https://h5web-docs.panosc.eu/?path=/docs/visualizations-scattervis--docs) (undocumented)
-- `SurfaceMeshGeometry`, used in [`SurfaceMesh`](https://h5web-docs.panosc.eu/?path=/docs/experimental-surfacevis--docs) (experimental)
+- `LineGeometry`, used in [`Line`](https://h5web.panosc.eu/docs/?path=/docs/building-blocks-line--docs)
+- `LineConstantGeometry`, used in [`Line`](https://h5web.panosc.eu/docs/?path=/docs/building-blocks-line--docs) with constant interpolation
+- `GlyphsGeometry`, used in [`Glyphs`](https://h5web.panosc.eu/docs/?path=/docs/building-blocks-glyphs--docs)
+- `ErrorBarsGeometry`, used in [`ErrorBars`](https://h5web.panosc.eu/docs/?path=/docs/building-blocks-errorbars--docs)
+- `ErrorCapsGeometry`, used in [`ErrorBars`](https://h5web.panosc.eu/docs/?path=/docs/building-blocks-errorbars--docs)
+- `ScatterPointsGeometry`, used in [`ScatterPoints`](https://h5web.panosc.eu/docs/?path=/docs/visualizations-scattervis--docs) (undocumented)
+- `SurfaceMeshGeometry`, used in [`SurfaceMesh`](https://h5web.panosc.eu/docs/?path=/docs/experimental-surfacevis--docs) (experimental)
 
 ### Constants
 
