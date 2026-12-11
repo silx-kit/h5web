@@ -13,6 +13,10 @@ import {
   WORKERFS_FOLDER,
 } from './worker-utils';
 
+// Internal constant in Emscripten
+// https://github.com/emscripten-core/emscripten/blob/d7524bf62e09ac8f53f2bb2f1cf0936823323edd/src/lib/libworkerfs.js#L15
+const WORKERFS_FILE_MODE = 0o10_0777; // S_IFREG | S_IRWXUGO — https://github.com/emscripten-core/emscripten/blob/d7524bf62e09ac8f53f2bb2f1cf0936823323edd/src/struct_info_generated.json
+
 const h5wasmReady = initH5Wasm();
 
 async function openFileBuffer(buffer: ArrayBuffer): Promise<bigint> {
@@ -31,12 +35,11 @@ async function openLocalFile(file: File): Promise<bigint> {
   const h5wasm = await h5wasmReady;
   const rootNode = await mountWorkerFS(h5wasm);
 
-  const { FS } = h5wasm;
+  const { FS, WORKERFS } = h5wasm;
   const fileName = getAvailableFileName(FS, WORKERFS_FOLDER);
 
-  const { WORKERFS } = FS.filesystems;
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-  WORKERFS.createNode(rootNode, fileName, WORKERFS.FILE_MODE, 0, file);
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-member-access
+  (WORKERFS as any).createNode(rootNode, fileName, WORKERFS_FILE_MODE, 0, file);
 
   const { file_id } = new H5WasmFile(`${WORKERFS_FOLDER}/${fileName}`, 'Sr'); // SWMR in case file is opened for writing in a concurrent process
   return file_id;

@@ -24,6 +24,7 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@h5web/*'
   - '@esrf/eslint-config'
+  - h5wasm@0.11.1
 
 # Save exact dependency versions in `package.json`
 savePrefix: ''

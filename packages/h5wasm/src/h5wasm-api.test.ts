@@ -30,8 +30,12 @@ test.skipIf(SKIP).each(['sample.h5', 'links.h5'])(
 function processValue(value: unknown, child: Dataset): unknown {
   const { type } = child;
 
-  // Hide unstable H5T_REFERENCE values from snapshot
-  if (type.class === DTypeClass.Reference) {
+  // Hide unstable values from snapshot
+  if (
+    (type.class === DTypeClass.Float && type.size === 128) ||
+    (type.class === DTypeClass.Complex && type.realType.size === 128) ||
+    type.class === DTypeClass.Reference
+  ) {
     return `Uint8Array (unstable)`;
   }
 

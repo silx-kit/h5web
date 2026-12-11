@@ -31,7 +31,7 @@
   "peerDependencies": {
     "@h5web/app": "workspace:*",
     "@types/react": "19.x",
-    "h5wasm-plugins": "0.3.0",
+    "h5wasm-plugins": "0.4.0",
     "react": "19.x",
     "typescript": ">=4.5"
   },
@@ -48,7 +48,7 @@
   },
   "dependencies": {
     "comlink": "4.4.2",
-    "h5wasm": "0.10.3",
+    "h5wasm": "0.11.1",
     "nanoid": "6.0.2"
   },
   "devDependencies": {

@@ -262,8 +262,8 @@ importers:
         specifier: 5.105.0
         version: 5.105.0(@tanstack/react-query@5.105.0(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1)
       h5wasm-plugins:
-        specifier: 0.3.0
-        version: 0.3.0(h5wasm@0.10.3)
+        specifier: 0.4.0
+        version: 0.4.0
       modern-normalize:
         specifier: 3.0.1
         version: 3.0.1
@@ -602,8 +602,8 @@ importers:
         specifier: 4.4.2
         version: 4.4.2
       h5wasm:
-        specifier: 0.10.3
-        version: 0.10.3
+        specifier: 0.11.1
+        version: 0.11.1(h5wasm-plugins@0.4.0)
       nanoid:
         specifier: 6.0.2
         version: 6.0.2
@@ -3596,6 +3596,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   global-dirs@3.0.1:
     resolution: {integrity: sha512-NBcGGFbBA9s1VzD41QXDG+3++t9Mn5t1FpLdhESY6oKY4gYTFpX4wO3sqGUa0Srjtbfj3szX0RnemmrVRUdULA==}
@@ -3623,16 +3624,16 @@ packages:
   greenlet@1.1.0:
     resolution: {integrity: sha512-W/kKzq7ZSF/LFItIjaSaccw8L6js+9SMSS5buXZs/Td7qZAT91Kd0LTxuUjSWDwuyv4MPo/fhZdkRLV1zsuClg==}
 
-  h5wasm-plugins@0.3.0:
-    resolution: {integrity: sha512-0L3XSaNa44sWQYfyI6b8aNm4uORJaFV9Q/+6DY/4J7M8lyO7B7ZBZCh4D7BVHpIK5XrfensRWOnuXArugMqfaQ==}
-    peerDependencies:
-      h5wasm: ^0.10.1
-    peerDependenciesMeta:
-      h5wasm:
-        optional: true
+  h5wasm-plugins@0.4.0:
+    resolution: {integrity: sha512-Qn5CBa17j5SkYym1CAuXtYlBwIgQQWC5zBo7HD4hbIW2dw1pWHbaK6MmbGkXBfTxkzaTBM8qhOp/tXH/HGP+eQ==}
 
-  h5wasm@0.10.3:
-    resolution: {integrity: sha512-W4Jy5ExtX/VNbyD8GdOBckDuj6AL16TemppVNxZsV3rJZEWCv2sxlCzOttZLer3zkMttbDYsWHl0qt1z3Bln+Q==}
+  h5wasm@0.11.1:
+    resolution: {integrity: sha512-Q1dGlEFah+ulsRn1tMUjhnIk1jknhRsWMxNtkvCDFW9T5tsr7bOcFhPQ82wIpqCaIfyW524jn3/DmWtnoJEGPg==}
+    peerDependencies:
+      h5wasm-plugins: ^0.4.0
+    peerDependenciesMeta:
+      h5wasm-plugins:
+        optional: true
 
   has-flag@4.0.0:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
@@ -8009,11 +8010,11 @@ snapshots:
 
   greenlet@1.1.0: {}
 
-  h5wasm-plugins@0.3.0(h5wasm@0.10.3):
-    optionalDependencies:
-      h5wasm: 0.10.3
+  h5wasm-plugins@0.4.0: {}
 
-  h5wasm@0.10.3: {}
+  h5wasm@0.11.1(h5wasm-plugins@0.4.0):
+    optionalDependencies:
+      h5wasm-plugins: 0.4.0
 
   has-flag@4.0.0: {}
 
