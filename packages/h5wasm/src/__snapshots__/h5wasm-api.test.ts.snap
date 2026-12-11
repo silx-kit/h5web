@@ -684,8 +684,46 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
       "7": 18446744073709551615n,
     },
   },
-  "Float16 not supported",
-  "Float16 not supported",
+  {
+    "kind": "dataset",
+    "name": "float16_scalar",
+    "path": "/float16_scalar",
+    "shape": {
+      "class": "Scalar",
+      "dims": [],
+    },
+    "type": {
+      "class": "Float",
+      "endianness": "little-endian",
+      "size": 16,
+    },
+    "value": 0.00006103515625,
+  },
+  {
+    "kind": "dataset",
+    "name": "float16_2D",
+    "path": "/float16_2D",
+    "shape": {
+      "class": "Array",
+      "dims": [
+        2,
+        3,
+      ],
+    },
+    "type": {
+      "class": "Float",
+      "endianness": "little-endian",
+      "size": 16,
+    },
+    "value": Float16Array {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+    },
+  },
   {
     "kind": "dataset",
     "name": "float32_empty",
@@ -894,8 +932,39 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
       10,
     ],
   },
-  "Float128 not supported",
-  "Float128 not supported",
+  {
+    "kind": "dataset",
+    "name": "float128_scalar",
+    "path": "/float128_scalar",
+    "shape": {
+      "class": "Scalar",
+      "dims": [],
+    },
+    "type": {
+      "class": "Float",
+      "endianness": "little-endian",
+      "size": 128,
+    },
+    "value": "Uint8Array (unstable)",
+  },
+  {
+    "kind": "dataset",
+    "name": "float128_2D",
+    "path": "/float128_2D",
+    "shape": {
+      "class": "Array",
+      "dims": [
+        2,
+        3,
+      ],
+    },
+    "type": {
+      "class": "Float",
+      "endianness": "little-endian",
+      "size": 128,
+    },
+    "value": "Uint8Array (unstable)",
+  },
   {
     "kind": "dataset",
     "name": "ascii_vlen_empty",
@@ -1241,8 +1310,55 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
       ],
     ],
   },
-  "Float128 not supported",
-  "Float128 not supported",
+  {
+    "kind": "dataset",
+    "name": "complex256_scalar",
+    "path": "/complex256_scalar",
+    "shape": {
+      "class": "Scalar",
+      "dims": [],
+    },
+    "type": {
+      "class": "Complex",
+      "imagType": {
+        "class": "Float",
+        "endianness": "little-endian",
+        "size": 128,
+      },
+      "realType": {
+        "class": "Float",
+        "endianness": "little-endian",
+        "size": 128,
+      },
+    },
+    "value": "Uint8Array (unstable)",
+  },
+  {
+    "kind": "dataset",
+    "name": "complex256_2D",
+    "path": "/complex256_2D",
+    "shape": {
+      "class": "Array",
+      "dims": [
+        2,
+        2,
+      ],
+    },
+    "type": {
+      "class": "Complex",
+      "imagType": {
+        "class": "Float",
+        "endianness": "little-endian",
+        "size": 128,
+      },
+      "realType": {
+        "class": "Float",
+        "endianness": "little-endian",
+        "size": 128,
+      },
+    },
+    "value": "Uint8Array (unstable)",
+  },
   {
     "kind": "dataset",
     "name": "compound_scalar",

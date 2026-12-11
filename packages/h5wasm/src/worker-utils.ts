@@ -41,7 +41,9 @@ import { nanoid } from 'nanoid';
 export const PLUGINS_FOLDER = 'plugins'; // path to plugins on EMScripten virtual file system
 export const WORKERFS_FOLDER = 'workerfs';
 
-export async function initH5Wasm(): typeof h5wasmReady {
+export async function initH5Wasm(): Promise<
+  Awaited<typeof h5wasmReady> & { WORKERFS: FS.FileSystemType }
+> {
   const module = await h5wasmReady;
 
   // Throw HDF5 errors instead of just logging them
@@ -54,27 +56,22 @@ export async function initH5Wasm(): typeof h5wasmReady {
   // Create plugins folder on Emscripten virtual file system
   module.FS.mkdirTree(PLUGINS_FOLDER);
 
-  return module;
+  return module as typeof module & { WORKERFS: FS.FileSystemType };
 }
 
 let workerFSRootNode: unknown;
 
 export async function mountWorkerFS(
-  h5wasm: Awaited<typeof h5wasmReady>,
+  h5wasm: Awaited<ReturnType<typeof initH5Wasm>>,
 ): Promise<unknown> {
   if (workerFSRootNode !== undefined) {
     return workerFSRootNode;
   }
 
-  const { FS } = h5wasm;
-  const { WORKERFS } = FS.filesystems;
+  const { FS, WORKERFS } = h5wasm;
 
   FS.mkdir(WORKERFS_FOLDER);
-  workerFSRootNode = FS.mount(
-    WORKERFS as FS.FileSystemType,
-    {},
-    WORKERFS_FOLDER,
-  );
+  workerFSRootNode = FS.mount(WORKERFS, {}, WORKERFS_FOLDER);
 
   return workerFSRootNode;
 }
