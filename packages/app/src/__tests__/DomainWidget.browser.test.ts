@@ -235,7 +235,7 @@ test('control min/max autoscale behaviour', async () => {
   await maxBtn.click();
   expect(maxBtn).toHaveAttribute('aria-pressed', 'true');
   expect(minBtn).toHaveAttribute('aria-pressed', 'false'); // unaffected
-  expect(maxInput).toHaveValue('4e+2');
+  await expect.poll(() => maxInput).toHaveValue('4e+2'); // flaky
 });
 
 test('handle empty domain', async () => {

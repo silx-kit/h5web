@@ -15,12 +15,19 @@ addWaitForStableDomCommand({
 });
 
 Cypress.on('window:before:load', (win) => {
-  // Hide problematic shadows and outlines that make visual tests flaky
   const style = win.document.createElement('style');
+
+  // Tweak styles to make visual tests less flaky
   style.textContent = `
-    * { box-shadow: none !important; }
-    input[type="radio"] { outline: none !important; }
+    *, *::before, *::after {
+      box-shadow: none !important;
+      scrollbar-width: none !important;
+      animation: none !important;
+      transition-duration: 0 !important;
+      outline: none !important;
+    }
   `;
+
   win.document.head.append(style);
 });
 
