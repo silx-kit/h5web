@@ -8,12 +8,12 @@ import MdGraphicEqRotated from './MdGraphicEqRotated';
 import SqrtIcon from './SqrtIcon';
 
 const SCALE_OPTIONS = {
-  [ScaleType.Linear]: ['Linear', MdSort],
-  [ScaleType.Log]: ['Log', MdFilterList],
-  [ScaleType.SymLog]: ['SymLog', MdGraphicEqRotated],
-  [ScaleType.Sqrt]: ['Square root', SqrtIcon],
-  [ScaleType.Gamma]: ['Gamma', MdFlare],
-} satisfies Record<ScaleType, [string, IconType]>;
+  [ScaleType.Linear]: ['Linear', MdSort, undefined],
+  [ScaleType.Log]: ['Log', MdFilterList, 'Base 10 logarithm'],
+  [ScaleType.SymLog]: ['SymLog', MdGraphicEqRotated, undefined],
+  [ScaleType.Sqrt]: ['Square root', SqrtIcon, undefined],
+  [ScaleType.Gamma]: ['Gamma', MdFlare, undefined],
+} satisfies Record<ScaleType, [string, IconType, string | undefined]>;
 
 interface Props<T extends ScaleType> {
   label?: string;
@@ -32,11 +32,13 @@ function ScaleSelector<T extends ScaleType>(props: Props<T>) {
       onChange={onScaleChange}
       options={options}
       renderOption={(option) => {
-        const [optLabel, OptIcon] = SCALE_OPTIONS[option];
+        const [optLabel, OptIcon, title] = SCALE_OPTIONS[option];
         return (
           <>
             <OptIcon className={toolbarStyles.icon} />
-            <span>{optLabel}</span>
+            <abbr title={title}>
+              <span>{optLabel}</span>
+            </abbr>
           </>
         );
       }}
