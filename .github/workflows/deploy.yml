@@ -22,6 +22,11 @@ jobs:
 
       - name: Build demo 🛠️
         run: pnpm build
+        env:
+          VITE_H5GROVE_URL: ${{ vars.VITE_H5GROVE_URL }}
+          VITE_HSDS_URL: ${{ vars.VITE_HSDS_URL }}
+          VITE_HSDS_USERNAME: ${{ vars.VITE_HSDS_USERNAME }}
+          VITE_HSDS_PASSWORD: ${{ vars.VITE_HSDS_PASSWORD }}
 
       - name: Build Storybook 🛠️
         run: pnpm build:storybook -o ../demo/dist/docs
