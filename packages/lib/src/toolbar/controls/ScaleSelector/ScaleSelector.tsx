@@ -1,19 +1,8 @@
-import { ScaleType } from '@h5web/shared/vis-models';
-import { type IconType } from 'react-icons';
-import { MdFilterList, MdFlare, MdSort } from 'react-icons/md';
+import { type ScaleType } from '@h5web/shared/vis-models';
 
 import toolbarStyles from '../../Toolbar.module.css';
 import Selector from '../Selector/Selector';
-import MdGraphicEqRotated from './MdGraphicEqRotated';
-import SqrtIcon from './SqrtIcon';
-
-const SCALE_OPTIONS = {
-  [ScaleType.Linear]: ['Linear', MdSort],
-  [ScaleType.Log]: ['Log', MdFilterList],
-  [ScaleType.SymLog]: ['SymLog', MdGraphicEqRotated],
-  [ScaleType.Sqrt]: ['Square root', SqrtIcon],
-  [ScaleType.Gamma]: ['Gamma', MdFlare],
-} satisfies Record<ScaleType, [string, IconType]>;
+import { SCALE_OPTIONS } from './models';
 
 interface Props<T extends ScaleType> {
   label?: string;
@@ -32,11 +21,13 @@ function ScaleSelector<T extends ScaleType>(props: Props<T>) {
       onChange={onScaleChange}
       options={options}
       renderOption={(option) => {
-        const [optLabel, OptIcon] = SCALE_OPTIONS[option];
+        const { label: optLabel, Icon, description } = SCALE_OPTIONS[option];
         return (
           <>
-            <OptIcon className={toolbarStyles.icon} />
-            <span>{optLabel}</span>
+            <Icon className={toolbarStyles.icon} />
+            <abbr title={description}>
+              <span>{optLabel}</span>
+            </abbr>
           </>
         );
       }}
