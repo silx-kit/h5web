@@ -121,6 +121,7 @@ export function makeMockFile(): GroupWithChildren {
       group('arrays', [
         group('typed', [
           array('uint8', { type: intType(false, 8) }),
+          array('uint16', { type: intType(false, 16) }),
           array('int16', { type: intType(true, 16) }),
           array('int64', { type: intType(true, 64) }),
           array('float16', { type: floatType(16) }),

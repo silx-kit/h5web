@@ -81,8 +81,11 @@ describe('getLinearGradient', () => {
 
 describe('toTextureSafeNdArray', () => {
   it('should pass float32 and uint8 through', () => {
-    const initial = ndarray(Float32Array.from([1, 2]), [2]);
-    expect(toTextureSafeNdArray(initial)).toBe(initial);
+    const float132 = ndarray(Float32Array.from([1, 2]), [2]);
+    expect(toTextureSafeNdArray(float132)).toBe(float132);
+
+    const uint8 = ndarray(Uint8Array.from([1, 2]), [2]);
+    expect(toTextureSafeNdArray(uint8)).toBe(uint8);
   });
 
   it('should pass float16 through as uint16 without copying', () => {
@@ -95,9 +98,12 @@ describe('toTextureSafeNdArray', () => {
   });
 
   it('should convert other numeric types to float32', () => {
-    const safe = toTextureSafeNdArray(ndarray(Int16Array.from([1, 2]), [2]));
+    const uint16 = toTextureSafeNdArray(ndarray(Uint16Array.from([1, 2]), [2]));
+    expect(uint16.dtype).toBe('float32');
+    expect([...uint16.data]).toEqual([1, 2]);
 
-    expect(safe.dtype).toBe('float32');
-    expect([...safe.data]).toEqual([1, 2]);
+    const int16 = toTextureSafeNdArray(ndarray(Int16Array.from([1, 2]), [2]));
+    expect(int16.dtype).toBe('float32');
+    expect([...int16.data]).toEqual([1, 2]);
   });
 });

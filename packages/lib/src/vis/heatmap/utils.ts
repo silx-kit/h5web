@@ -45,13 +45,6 @@ const SCALE_FNS: Record<ScaleType, (val: number) => number> = {
   [ScaleType.Gamma]: (val) => val,
 };
 
-const TEXTURE_TYPES = {
-  float32: FloatType,
-  uint16: HalfFloatType,
-  uint8: UnsignedByteType,
-  uint8_clamped: UnsignedByteType,
-};
-
 export function getVisDomain(
   customDomain: CustomDomain,
   dataDomain: Domain,
@@ -173,7 +166,6 @@ export function toTextureSafeNdArray(
 
   if (
     ndArr.data instanceof Float32Array ||
-    ndArr.data instanceof Uint16Array ||
     ndArr.data instanceof Uint8Array ||
     ndArr.data instanceof Uint8ClampedArray
   ) {
@@ -188,6 +180,13 @@ export function toTextureSafeNdArray(
 
   return toTypedNdArray(ndArr, Float32Array);
 }
+
+const TEXTURE_TYPES = {
+  float32: FloatType,
+  uint16: HalfFloatType,
+  uint8: UnsignedByteType,
+  uint8_clamped: UnsignedByteType,
+};
 
 /*
  * Since the shader of `HeatmapMesh` works with floats and expects a texture with a
