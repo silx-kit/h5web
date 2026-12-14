@@ -13,6 +13,9 @@ pmOnFail: ignore
 strictPeerDependencies: true
 autoInstallPeers: false
 resolvePeersFromWorkspaceRoot: false
+peerDependencyRules:
+  allowedVersions:
+    storybook: '11'
 
 # Approve specific build scripts
 allowBuilds:

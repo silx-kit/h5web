@@ -275,7 +275,7 @@ other packages can inline them in their own `dist/index.d.ts`.
   projects
 - `pnpm lint:root:tsc` - type-check files at the root of the monorepo
 - `pnpm lint:cypress:tsc` - type-check the `cypress` folder
-- `pnpm --filter storybook exec storybook doctor` - diagnose problems with
+- `pnpm --filter storybook-lib exec storybook doctor` - diagnose problems with
   Storybook installation
 
 ### Fixing and formatting
