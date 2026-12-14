@@ -135,7 +135,8 @@ with h5py.File(os.path.join(DIST_PATH, get_filename("sample")), "w") as h5:
     add_scalar(h5, "datetime64", np.void(np.datetime64("2019-09-22T17:38:30")))
     add_scalar(h5, "datetime64_not-a-time", np.void(np.datetime64("NaT", "s")))
 
-    # === H5T_COMPOUND (and H5T_ARRAY) ===
+    # === H5T_COMPLEX (native and via H5T_COMPOUND for compatibility with HDF5 1.x) ===
+    # For compatible complex scalars, create dataset with dtype then assign value afterwards to avoid error
 
     c8_compat = h5py.complex_compat_dtype("<c8")
     c16_compat = h5py.complex_compat_dtype("<c16")
@@ -146,23 +147,51 @@ with h5py.File(os.path.join(DIST_PATH, get_filename("sample")), "w") as h5:
     fi256 = np.finfo(np.complex256)
     complex_arr = [[1 + 2j, 3 + 4j], [5 + 6j, 7 + 8j]]
 
-    # For scalars with compatible complex dtype, to avoid NumPy's `ComplexWarning`, create dataset with dtype then assign value afterwards
-    add_scalar(h5, "complex64", dtype=c8_compat)[()] = np.complex64(
+    add_scalar(
+        h5,
+        "complex64",
+        np.complex64(fi64.smallest_normal + fi64.max * 1j),
+        h5py.h5t.COMPLEX_IEEE_F32LE,
+    )
+    add_scalar(h5, "complex64_compat", dtype=c8_compat)[()] = np.complex64(
         fi64.smallest_normal + fi64.max * 1j
     )
-    add_array(h5, "complex64", np.array(complex_arr, np.complex64), c8_compat)
+    add_array(
+        h5,
+        "complex64",
+        np.array(complex_arr, np.complex64),
+        h5py.h5t.COMPLEX_IEEE_F32LE,
+    )
+    add_array(h5, "complex64_compat", np.array(complex_arr, np.complex64), c8_compat)
 
-    add_scalar(h5, "complex128", dtype=c16_compat)[()] = np.complex128(
+    add_scalar(
+        h5,
+        "complex128",
+        np.complex128(fi128.smallest_normal + fi128.max * 1j),
+        h5py.h5t.COMPLEX_IEEE_F64LE,
+    )
+    add_scalar(h5, "complex128_compat", dtype=c16_compat)[()] = np.complex128(
         fi128.smallest_normal + fi128.max * 1j
     )
-    add_scalar(h5, "complex128_BE", dtype=c16_be_compat)[()] = 1 + 2j
-    add_array(h5, "complex128", np.array(complex_arr, np.complex128), c16_compat)
+    add_scalar(h5, "complex128_BE", 1 + 2j, h5py.h5t.COMPLEX_IEEE_F64BE)
+    add_scalar(h5, "complex128_BE_compat", dtype=c16_be_compat)[()] = 1 + 2j
+    add_array(
+        h5,
+        "complex128",
+        np.array(complex_arr, np.complex128),
+        h5py.h5t.COMPLEX_IEEE_F64LE,
+    )
+    add_array(h5, "complex128_compat", np.array(complex_arr, np.complex128), c16_compat)
 
     if not args.hsds:
-        add_scalar(h5, "complex256", dtype=c32_compat)[()] = np.complex256(
+        add_scalar(h5, "complex256_compat", dtype=c32_compat)[()] = np.complex256(
             fi256.smallest_normal + fi256.max * 1j
         )
-        add_array(h5, "complex256", np.array(complex_arr, np.complex256), c32_compat)
+        add_array(
+            h5, "complex256_compat", np.array(complex_arr, np.complex256), c32_compat
+        )
+
+    # === H5T_COMPOUND (and H5T_ARRAY) ===
 
     add_scalar(
         h5,
@@ -330,7 +359,13 @@ with h5py.File(os.path.join(DIST_PATH, get_filename("links")), "w") as h5:
     group_soft["broken"] = h5py.SoftLink("foo")
 
     group_ext = h5.create_group("external")
-    group_ext["group_self"] = h5py.ExternalLink("links-hsds.h5" if args.hsds else "links.h5", "/group")
-    group_ext["dataset"] = h5py.ExternalLink("sample-hsds.h5" if args.hsds else "sample.h5", "/int8_2D")
+    group_ext["group_self"] = h5py.ExternalLink(
+        "links-hsds.h5" if args.hsds else "links.h5", "/group"
+    )
+    group_ext["dataset"] = h5py.ExternalLink(
+        "sample-hsds.h5" if args.hsds else "sample.h5", "/int8_2D"
+    )
     group_ext["broken_file"] = h5py.ExternalLink("foo.h5", "/foo")
-    group_ext["broken_path"] = h5py.ExternalLink("sample-hsds.h5" if args.hsds else "sample.h5", "/foo")
+    group_ext["broken_path"] = h5py.ExternalLink(
+        "sample-hsds.h5" if args.hsds else "sample.h5", "/foo"
+    )
