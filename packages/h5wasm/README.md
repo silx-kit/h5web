@@ -146,9 +146,8 @@ return:
 - or `undefined` if the plugin is not available.
 
 `@h5web/h5wasm` is capable of identifying and requesting the plugins supported
-by the
-[`h5wasm-plugins@0.3.0`](https://github.com/h5wasm/h5wasm-plugins/tree/v0.3.0)
-package: `blosc`, `blosc2`, `bshuf`, `bz2`, `jpeg`, `lz4`, `lzf`, `zfp`, `zstd`,
+by the [`h5wasm-plugins`](https://github.com/h5wasm/h5wasm-plugins/) package:
+`blosc`, `blosc2`, `bshuf`, `bz2`, `jpeg`, `lz4`, `lzf`, `zfp`, `zstd`,
 `bitround`, `bitgroom`.
 
 A typical implementation of `getPlugin` in a bundled front-end application might
