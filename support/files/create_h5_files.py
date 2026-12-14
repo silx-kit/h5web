@@ -17,6 +17,7 @@ args = parser.parse_args()
 
 h5py.get_config().track_order = True
 
+
 def get_filename(basename):
     return f"{basename}-hsds.h5" if args.hsds else f"{basename}.h5"
 
@@ -84,14 +85,14 @@ with h5py.File(os.path.join(DIST_PATH, get_filename("sample")), "w") as h5:
 
     add_scalar(h5, "float64_nan", np.nan)
     add_scalar(h5, "float64_inf", np.inf)
-    add_scalar(h5, "float64_ninf", np.NINF)
-    add_scalar(h5, "float64_zero", np.PZERO)
-    add_scalar(h5, "float64_nzero", np.NZERO)
+    add_scalar(h5, "float64_ninf", -np.inf)
+    add_scalar(h5, "float64_zero", 0.0)
+    add_scalar(h5, "float64_nzero", -0.0)
     add_scalar(h5, "float64_pi", np.pi)
     add_array(
         h5,
         "float64",
-        np.array([[0, 1, np.inf, 3, 4], [3, 4, np.nan, 6, 7], [6, 7, np.NINF, 9, 10]]),
+        np.array([[0, 1, np.inf, 3, 4], [3, 4, np.nan, 6, 7], [6, 7, -np.inf, 9, 10]]),
     )
 
     if not args.hsds:
@@ -113,7 +114,7 @@ with h5py.File(os.path.join(DIST_PATH, get_filename("sample")), "w") as h5:
     add_scalar(
         h5,
         "ascii_fixed",
-        np.string_("Some text"),
+        np.bytes_("Some text"),
     )
     add_scalar(h5, "utf8_vlen", "Some text")
     add_array(h5, "utf8_vlen", np.array(["a", "bc", "def"], h5py.string_dtype()))
@@ -132,46 +133,36 @@ with h5py.File(os.path.join(DIST_PATH, get_filename("sample")), "w") as h5:
         np.array([np.void(b"\x00"), np.void(b"\x11"), np.void(b"\x22")]),
     )
     add_scalar(h5, "datetime64", np.void(np.datetime64("2019-09-22T17:38:30")))
-    add_scalar(h5, "datetime64_not-a-time", np.void(np.datetime64("NaT")))
+    add_scalar(h5, "datetime64_not-a-time", np.void(np.datetime64("NaT", "s")))
 
     # === H5T_COMPOUND (and H5T_ARRAY) ===
 
-    add_scalar(
-        h5,
-        "complex64",
-        np.complex64(
-            np.finfo(np.complex64).smallest_normal + np.finfo(np.complex64).max * 1j
-        ),
+    c8_compat = h5py.complex_compat_dtype("<c8")
+    c16_compat = h5py.complex_compat_dtype("<c16")
+    c16_be_compat = h5py.complex_compat_dtype(">c16")
+    c32_compat = h5py.complex_compat_dtype("<c32")
+    fi64 = np.finfo(np.complex64)
+    fi128 = np.finfo(np.complex128)
+    fi256 = np.finfo(np.complex256)
+    complex_arr = [[1 + 2j, 3 + 4j], [5 + 6j, 7 + 8j]]
+
+    # For scalars with compatible complex dtype, to avoid NumPy's `ComplexWarning`, create dataset with dtype then assign value afterwards
+    add_scalar(h5, "complex64", dtype=c8_compat)[()] = np.complex64(
+        fi64.smallest_normal + fi64.max * 1j
     )
-    add_array(
-        h5, "complex64", np.array([[1 + 2j, 3 + 4j], [5 + 6j, 7 + 8j]], np.complex64)
+    add_array(h5, "complex64", np.array(complex_arr, np.complex64), c8_compat)
+
+    add_scalar(h5, "complex128", dtype=c16_compat)[()] = np.complex128(
+        fi128.smallest_normal + fi128.max * 1j
     )
-    add_scalar(
-        h5,
-        "complex128",
-        np.complex128(
-            np.finfo(np.complex128).smallest_normal + np.finfo(np.complex128).max * 1j
-        ),
-    )
-    add_scalar(h5, "complex128_BE", 1 + 2j, np.dtype(">c16"))
-    add_array(
-        h5, "complex128", np.array([[1 + 2j, 3 + 4j], [5 + 6j, 7 + 8j]], np.complex128)
-    )
+    add_scalar(h5, "complex128_BE", dtype=c16_be_compat)[()] = 1 + 2j
+    add_array(h5, "complex128", np.array(complex_arr, np.complex128), c16_compat)
 
     if not args.hsds:
-        add_scalar(
-            h5,
-            "complex256",
-            np.complex256(
-                np.finfo(np.complex256).smallest_normal
-                + np.finfo(np.complex256).max * 1j
-            ),
+        add_scalar(h5, "complex256", dtype=c32_compat)[()] = np.complex256(
+            fi256.smallest_normal + fi256.max * 1j
         )
-        add_array(
-            h5,
-            "complex256",
-            np.array([[1 + 2j, 3 + 4j], [5 + 6j, 7 + 8j]], np.complex256),
-        )
+        add_array(h5, "complex256", np.array(complex_arr, np.complex256), c32_compat)
 
     add_scalar(
         h5,
@@ -189,7 +180,7 @@ with h5py.File(os.path.join(DIST_PATH, get_filename("sample")), "w") as h5:
         h5,
         "compound",
         np.array(
-            [(1, np.nan, "foo"), (2, np.inf, "bar"), (3, np.NZERO, "baz")],
+            [(1, np.nan, "foo"), (2, np.inf, "bar"), (3, -0.0, "baz")],
             [
                 ("bigint", np.int64),
                 ("double", np.float64),
@@ -318,7 +309,7 @@ with h5py.File(os.path.join(DIST_PATH, get_filename("sample")), "w") as h5:
 with h5py.File(os.path.join(DIST_PATH, get_filename("links")), "w") as h5:
 
     group = h5.create_group("group")
-    dataset = group.create_dataset("dataset", data=np.array([[0, 1]]))
+    dataset = group.create_dataset("dataset", data=np.array([[0, 1]], np.int64))
 
     layout = h5py.VirtualLayout(shape=(2, 1, 1), dtype=dataset.dtype)
 
