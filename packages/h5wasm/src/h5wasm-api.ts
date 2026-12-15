@@ -49,7 +49,7 @@ export class H5WasmApi extends DataProviderApi {
     await this.processFilters(dataset);
 
     try {
-      return await this.remote.getValue(fileId, dataset.path, selection);
+      return await this.remote.getValue(fileId, dataset, selection);
     } catch (error) {
       throw getEnhancedError(error);
     }

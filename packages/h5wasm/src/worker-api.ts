@@ -1,7 +1,17 @@
 import { isTypedArray } from '@h5web/shared/guards';
-import { type ProvidedEntity } from '@h5web/shared/hdf5-models';
+import {
+  type ArrayShape,
+  type Dataset,
+  DTypeClass,
+  type ProvidedEntity,
+  type ScalarShape,
+} from '@h5web/shared/hdf5-models';
 import { transfer } from 'comlink';
-import { Attribute, Dataset, File as H5WasmFile } from 'h5wasm';
+import {
+  Attribute,
+  Dataset as H5wasmDataset,
+  File as H5WasmFile,
+} from 'h5wasm';
 
 import {
   getAvailableFileName,
@@ -60,10 +70,22 @@ async function getEntity(
 
 async function getValue(
   fileId: bigint,
-  path: string,
+  dataset: Dataset<ScalarShape | ArrayShape>,
   selection?: string,
 ): Promise<unknown> {
-  const value = readSelectedValue(new Dataset(fileId, path), selection);
+  const { path, type } = dataset;
+
+  if (type.class === DTypeClass.Float && type.size === 128) {
+    throw new Error('Float128 datatype not supported');
+  }
+  if (type.class === DTypeClass.Complex && type.realType.size === 128) {
+    throw new Error('Complex256 datatype not supported');
+  }
+  if (type.class === DTypeClass.Reference) {
+    throw new Error('Reference datatype not supported');
+  }
+
+  const value = readSelectedValue(new H5wasmDataset(fileId, path), selection);
   return isTypedArray(value) ? transfer(value, [value.buffer]) : value;
 }
 

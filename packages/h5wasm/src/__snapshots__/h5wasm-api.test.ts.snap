@@ -945,7 +945,7 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
       "endianness": "little-endian",
       "size": 128,
     },
-    "value": "Uint8Array (unstable)",
+    "value": "Float128 datatype not supported",
   },
   {
     "kind": "dataset",
@@ -963,7 +963,7 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
       "endianness": "little-endian",
       "size": 128,
     },
-    "value": "Uint8Array (unstable)",
+    "value": "Float128 datatype not supported",
   },
   {
     "kind": "dataset",
@@ -1429,7 +1429,7 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
         "size": 128,
       },
     },
-    "value": "Uint8Array (unstable)",
+    "value": "Complex256 datatype not supported",
   },
   {
     "kind": "dataset",
@@ -1455,7 +1455,7 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
         "size": 128,
       },
     },
-    "value": "Uint8Array (unstable)",
+    "value": "Complex256 datatype not supported",
   },
   {
     "kind": "dataset",
@@ -1694,7 +1694,7 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
     "type": {
       "class": "Reference",
     },
-    "value": "Uint8Array (unstable)",
+    "value": "Reference datatype not supported",
   },
   {
     "kind": "dataset",
@@ -1707,7 +1707,7 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
     "type": {
       "class": "Reference",
     },
-    "value": "Uint8Array (unstable)",
+    "value": "Reference datatype not supported",
   },
   {
     "kind": "dataset",
