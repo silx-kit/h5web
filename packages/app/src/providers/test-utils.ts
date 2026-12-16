@@ -5,11 +5,7 @@ import {
   isDataset,
   isGroup,
 } from '@h5web/shared/guards';
-import {
-  type Dataset,
-  type Entity,
-  type Group,
-} from '@h5web/shared/hdf5-models';
+import { type Entity, type Group } from '@h5web/shared/hdf5-models';
 
 import { type DataProviderApi } from './api';
 
@@ -18,7 +14,6 @@ const EXCLUDED_KEYS = new Set(['id', 'rawType']);
 export async function getGroupSnapshot(
   api: DataProviderApi,
   path: string,
-  processValue: (val: unknown, d: Dataset) => unknown = (val) => val,
 ): Promise<Partial<Group> & { children: unknown[] }> {
   const group = await api.getEntity(path);
   assertGroup(group);
@@ -27,18 +22,22 @@ export async function getGroupSnapshot(
   const children = await Promise.all(
     group.children.map(async (child) => {
       if (isGroup(child)) {
-        return getGroupSnapshot(api, child.path, processValue);
+        return getGroupSnapshot(api, child.path);
       }
 
       if (isDataset(child)) {
-        try {
-          const value = hasNonNullShape(child)
-            ? await api.getValue(child)
-            : null;
+        const snapshot = cleanEntity(child);
 
-          return { ...cleanEntity(child), value: processValue(value, child) };
+        try {
+          return {
+            ...snapshot,
+            value: hasNonNullShape(child) ? await api.getValue(child) : null,
+          };
         } catch (error) {
-          return error instanceof Error ? error.message : error;
+          return {
+            ...snapshot,
+            value: error instanceof Error ? error.message : error,
+          };
         }
       }
 
