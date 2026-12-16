@@ -8,9 +8,9 @@ import {
 } from '@h5web/lib';
 import { AXIS_SCALE_TYPES } from '@h5web/shared/vis-models';
 import { createArrayFromView, toTypedNdArray } from '@h5web/shared/vis-utils';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
 import ndarray from 'ndarray';
 
+import preview from '../.storybook/preview';
 import FillHeight from './decorators/FillHeight';
 
 const oneD = mockValues.oneD_linear();
@@ -25,7 +25,7 @@ const errorsOneD = ndarray(
   oneD.shape,
 );
 
-const meta = {
+const meta = preview.meta({
   title: 'Visualizations/LineVis',
   component: LineVis,
   decorators: [FillHeight],
@@ -50,12 +50,9 @@ const meta = {
       options: AXIS_SCALE_TYPES,
     },
   },
-} satisfies Meta<typeof LineVis>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default = {
+export const Default = meta.story({
   render: (args) => {
     const {
       dataArray,
@@ -84,43 +81,38 @@ export const Default = {
 
     return <LineVis {...args} domain={effectiveDomain} />;
   },
-} satisfies Story;
+});
 
-export const Domain = {
-  ...Default,
+export const Domain = Default.extend({
   args: {
     domain: [1, 20], // compatible with all scale types
   },
-} satisfies Story;
+});
 
-export const Abscissas = {
-  ...Default,
+export const Abscissas = Default.extend({
   args: {
     abscissaParams: {
       value: abscissas,
     },
   },
-} satisfies Story;
+});
 
-export const DescendingAbscissas = {
-  ...Default,
+export const DescendingAbscissas = Default.extend({
   args: {
     abscissaParams: {
       value: [...abscissas].reverse(),
     },
   },
-} satisfies Story;
+});
 
-export const ErrorBars = {
-  ...Default,
+export const ErrorBars = Default.extend({
   args: {
     errorsArray: errorsOneD,
     showErrors: true,
   },
-} satisfies Story;
+});
 
-export const AuxiliaryArrays = {
-  ...Default,
+export const AuxiliaryArrays = Default.extend({
   args: {
     dataArray: primaryArray,
     auxiliaries: [
@@ -128,10 +120,9 @@ export const AuxiliaryArrays = {
       { label: 'tertiary', array: tertiaryArray },
     ],
   },
-} satisfies Story;
+});
 
-export const AuxiliaryErrors = {
-  ...Default,
+export const AuxiliaryErrors = Default.extend({
   args: {
     dataArray: primaryArray,
     errorsArray: errorsOneD,
@@ -141,10 +132,9 @@ export const AuxiliaryErrors = {
     ],
     showErrors: true,
   },
-} satisfies Story;
+});
 
-export const TypedArrays = {
-  ...Default,
+export const TypedArrays = Default.extend({
   args: {
     dataArray: toTypedNdArray(primaryArray, Float32Array),
     errorsArray: toTypedNdArray(errorsOneD, Float32Array),
@@ -156,11 +146,10 @@ export const TypedArrays = {
     ],
     showErrors: true,
   },
-} satisfies Story;
+});
 
-export const IgnoreValue = {
-  ...Default,
+export const IgnoreValue = Default.extend({
   args: {
     ignoreValue: (val) => val % 5 === 0,
   },
-} satisfies Story;
+});

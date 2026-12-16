@@ -11,8 +11,8 @@ import {
   VisCanvas,
 } from '@h5web/lib';
 import { COLOR_SCALE_TYPES, ScaleType } from '@h5web/shared/vis-models';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
 
+import preview from '../../.storybook/preview';
 import FillHeight from '../decorators/FillHeight';
 import { CheckerboardTilesApi } from './checkerboard-api';
 import LinearAxesGroup from './LinearAxesGroup';
@@ -41,7 +41,7 @@ const checkerboardApi = new CheckerboardTilesApi(
   { width: 128, height: 128 },
 );
 
-const meta = {
+const meta = preview.type<{ args: TiledHeatmapStoryProps }>().meta({
   title: 'Experimental/TiledHeatmapMesh',
   component: TiledHeatmapMesh,
   decorators: [FillHeight],
@@ -61,12 +61,9 @@ const meta = {
       control: { type: 'range', min: 0, max: 1, step: 0.1 },
     },
   },
-} satisfies Meta<TiledHeatmapStoryProps>;
+});
 
-export default meta;
-type Story = StoryObj<TiledHeatmapStoryProps>;
-
-export const Default = {
+export const Default = meta.story({
   render: (args) => {
     const { abscissaConfig, ordinateConfig, ...tiledHeatmapProps } = args;
 
@@ -104,19 +101,17 @@ export const Default = {
       isIndexAxis: true,
     },
   },
-} satisfies Story;
+});
 
-export const AxisValues = {
-  ...Default,
+export const AxisValues = Default.extend({
   args: {
     api: halfMandelbrotApi,
     abscissaConfig: { visDomain: halfMandelbrotApi.xDomain, showGrid: false },
     ordinateConfig: { visDomain: halfMandelbrotApi.yDomain, showGrid: false },
   },
-} satisfies Story;
+});
 
-export const DescendingAxisValues = {
-  ...Default,
+export const DescendingAxisValues = Default.extend({
   args: {
     api: halfMandelbrotApi,
     abscissaConfig: {
@@ -126,10 +121,9 @@ export const DescendingAxisValues = {
       visDomain: [...halfMandelbrotApi.yDomain].reverse() as Domain,
     },
   },
-} satisfies Story;
+});
 
-export const FlippedAxes = {
-  ...Default,
+export const FlippedAxes = Default.extend({
   args: {
     api: halfMandelbrotApi,
     abscissaConfig: {
@@ -143,10 +137,9 @@ export const FlippedAxes = {
       flip: true,
     },
   },
-} satisfies Story;
+});
 
-export const Checkerboard = {
-  ...Default,
+export const Checkerboard = Default.extend({
   args: {
     api: checkerboardApi,
     abscissaConfig: {
@@ -158,9 +151,9 @@ export const Checkerboard = {
       isIndexAxis: true,
     },
   },
-} satisfies Story;
+});
 
-export const WithTransforms = {
+export const WithTransforms = meta.story({
   render: (args) => {
     const { abscissaConfig, api, ordinateConfig, ...tiledHeatmapProps } = args;
     const { baseLayerSize } = api;
@@ -207,4 +200,4 @@ export const WithTransforms = {
       flip: true,
     },
   },
-} satisfies Story;
+});
