@@ -677,6 +677,36 @@ exports[`test file \`/sample-hsds.h5\` matches snapshot 1`] = `
     "link": {
       "class": "Hard",
     },
+    "name": "complex128_BE_compat_scalar",
+    "path": "/complex128_BE_compat_scalar",
+    "shape": {
+      "class": "Scalar",
+      "dims": [],
+    },
+    "type": {
+      "class": "Complex",
+      "imagType": {
+        "class": "Float",
+        "endianness": "big-endian",
+        "size": 64,
+      },
+      "realType": {
+        "class": "Float",
+        "endianness": "big-endian",
+        "size": 64,
+      },
+    },
+    "value": [
+      1,
+      2,
+    ],
+  },
+  {
+    "domain": "/sample-hsds.h5",
+    "kind": "dataset",
+    "link": {
+      "class": "Hard",
+    },
     "name": "complex128_BE_scalar",
     "path": "/complex128_BE_scalar",
     "shape": {
@@ -699,6 +729,83 @@ exports[`test file \`/sample-hsds.h5\` matches snapshot 1`] = `
     "value": [
       1,
       2,
+    ],
+  },
+  {
+    "domain": "/sample-hsds.h5",
+    "kind": "dataset",
+    "link": {
+      "class": "Hard",
+    },
+    "name": "complex128_compat_2D",
+    "path": "/complex128_compat_2D",
+    "shape": {
+      "class": "Array",
+      "dims": [
+        2,
+        2,
+      ],
+    },
+    "type": {
+      "class": "Complex",
+      "imagType": {
+        "class": "Float",
+        "endianness": "little-endian",
+        "size": 64,
+      },
+      "realType": {
+        "class": "Float",
+        "endianness": "little-endian",
+        "size": 64,
+      },
+    },
+    "value": [
+      [
+        1,
+        2,
+      ],
+      [
+        3,
+        4,
+      ],
+      [
+        5,
+        6,
+      ],
+      [
+        7,
+        8,
+      ],
+    ],
+  },
+  {
+    "domain": "/sample-hsds.h5",
+    "kind": "dataset",
+    "link": {
+      "class": "Hard",
+    },
+    "name": "complex128_compat_scalar",
+    "path": "/complex128_compat_scalar",
+    "shape": {
+      "class": "Scalar",
+      "dims": [],
+    },
+    "type": {
+      "class": "Complex",
+      "imagType": {
+        "class": "Float",
+        "endianness": "little-endian",
+        "size": 64,
+      },
+      "realType": {
+        "class": "Float",
+        "endianness": "little-endian",
+        "size": 64,
+      },
+    },
+    "value": [
+      2.2250738585072014e-308,
+      1.7976931348623157e+308,
     ],
   },
   {
@@ -776,6 +883,83 @@ exports[`test file \`/sample-hsds.h5\` matches snapshot 1`] = `
         7,
         8,
       ],
+    ],
+  },
+  {
+    "domain": "/sample-hsds.h5",
+    "kind": "dataset",
+    "link": {
+      "class": "Hard",
+    },
+    "name": "complex64_compat_2D",
+    "path": "/complex64_compat_2D",
+    "shape": {
+      "class": "Array",
+      "dims": [
+        2,
+        2,
+      ],
+    },
+    "type": {
+      "class": "Complex",
+      "imagType": {
+        "class": "Float",
+        "endianness": "little-endian",
+        "size": 32,
+      },
+      "realType": {
+        "class": "Float",
+        "endianness": "little-endian",
+        "size": 32,
+      },
+    },
+    "value": [
+      [
+        1,
+        2,
+      ],
+      [
+        3,
+        4,
+      ],
+      [
+        5,
+        6,
+      ],
+      [
+        7,
+        8,
+      ],
+    ],
+  },
+  {
+    "domain": "/sample-hsds.h5",
+    "kind": "dataset",
+    "link": {
+      "class": "Hard",
+    },
+    "name": "complex64_compat_scalar",
+    "path": "/complex64_compat_scalar",
+    "shape": {
+      "class": "Scalar",
+      "dims": [],
+    },
+    "type": {
+      "class": "Complex",
+      "imagType": {
+        "class": "Float",
+        "endianness": "little-endian",
+        "size": 32,
+      },
+      "realType": {
+        "class": "Float",
+        "endianness": "little-endian",
+        "size": 32,
+      },
+    },
+    "value": [
+      1.1754943508222875e-38,
+      3.4028234663852886e+38,
     ],
   },
   {

@@ -1155,6 +1155,22 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
       "dims": [],
     },
     "type": {
+      "class": "Unknown",
+    },
+    "value": Float32Array [
+      1.1754943508222875e-38,
+      3.4028234663852886e+38,
+    ],
+  },
+  {
+    "kind": "dataset",
+    "name": "complex64_compat_scalar",
+    "path": "/complex64_compat_scalar",
+    "shape": {
+      "class": "Scalar",
+      "dims": [],
+    },
+    "type": {
       "class": "Complex",
       "imagType": {
         "class": "Float",
@@ -1176,6 +1192,31 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
     "kind": "dataset",
     "name": "complex64_2D",
     "path": "/complex64_2D",
+    "shape": {
+      "class": "Array",
+      "dims": [
+        2,
+        2,
+      ],
+    },
+    "type": {
+      "class": "Unknown",
+    },
+    "value": Float32Array [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+    ],
+  },
+  {
+    "kind": "dataset",
+    "name": "complex64_compat_2D",
+    "path": "/complex64_compat_2D",
     "shape": {
       "class": "Array",
       "dims": [
@@ -1224,6 +1265,22 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
       "dims": [],
     },
     "type": {
+      "class": "Unknown",
+    },
+    "value": Float64Array [
+      2.2250738585072014e-308,
+      1.7976931348623157e+308,
+    ],
+  },
+  {
+    "kind": "dataset",
+    "name": "complex128_compat_scalar",
+    "path": "/complex128_compat_scalar",
+    "shape": {
+      "class": "Scalar",
+      "dims": [],
+    },
+    "type": {
       "class": "Complex",
       "imagType": {
         "class": "Float",
@@ -1250,6 +1307,22 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
       "dims": [],
     },
     "type": {
+      "class": "Unknown",
+    },
+    "value": Float64Array [
+      1,
+      2,
+    ],
+  },
+  {
+    "kind": "dataset",
+    "name": "complex128_BE_compat_scalar",
+    "path": "/complex128_BE_compat_scalar",
+    "shape": {
+      "class": "Scalar",
+      "dims": [],
+    },
+    "type": {
       "class": "Complex",
       "imagType": {
         "class": "Float",
@@ -1271,6 +1344,31 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
     "kind": "dataset",
     "name": "complex128_2D",
     "path": "/complex128_2D",
+    "shape": {
+      "class": "Array",
+      "dims": [
+        2,
+        2,
+      ],
+    },
+    "type": {
+      "class": "Unknown",
+    },
+    "value": Float64Array [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+    ],
+  },
+  {
+    "kind": "dataset",
+    "name": "complex128_compat_2D",
+    "path": "/complex128_compat_2D",
     "shape": {
       "class": "Array",
       "dims": [
@@ -1312,8 +1410,8 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
   },
   {
     "kind": "dataset",
-    "name": "complex256_scalar",
-    "path": "/complex256_scalar",
+    "name": "complex256_compat_scalar",
+    "path": "/complex256_compat_scalar",
     "shape": {
       "class": "Scalar",
       "dims": [],
@@ -1335,8 +1433,8 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
   },
   {
     "kind": "dataset",
-    "name": "complex256_2D",
-    "path": "/complex256_2D",
+    "name": "complex256_compat_2D",
+    "path": "/complex256_compat_2D",
     "shape": {
       "class": "Array",
       "dims": [
