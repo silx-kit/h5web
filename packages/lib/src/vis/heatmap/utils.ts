@@ -133,11 +133,8 @@ export function getInterpolator(
   colorMap: ColorMap | D3Interpolator,
   reverse?: boolean,
 ): D3Interpolator {
-  if (typeof colorMap !== 'string') {
-    return colorMap;
-  }
-
-  const interpolator = INTERPOLATORS[colorMap];
+  const interpolator =
+    typeof colorMap === 'string' ? INTERPOLATORS[colorMap] : colorMap;
   return reverse ? reverseInterpolator(interpolator) : interpolator;
 }
 
