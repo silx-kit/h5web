@@ -112,7 +112,7 @@ const res5 = getSafeDomain([-5, 5], [10, 20], ScaleType.Log); // [[5, 5], { minE
 
 #### getInterpolator
 
-Retrieve one of the built-in interpolator functions, optionally reversing it. If a custom interpolator function is passed, it is returned as is.
+Retrieve one of the built-in interpolator functions, optionally reversing it. If a custom interpolator function is passed, it is either returned as is or reversed.
 
 > Inside React components, call the memoised `useInterpolator` instead.
 
@@ -121,9 +121,11 @@ getInterpolator(colorMap: ColorMap | D3Interpolator, reverse?: boolean): D3Inter
 
 const viridis = getInterpolator('Viridis');
 const bluesReversed = getInterpolator('Blues', true);
+const myInterpReversed = getInterpolator((val) => val === 1 ? 'white' : 'black', true);
 
 viridis(0.5) // "#21918c"
 bluesReversed(0.5) // "rgb(109, 174, 213)"
+myInterpReversed(0) // "white"
 ```
 
 #### scaleGamma
