@@ -22,4 +22,35 @@ export default defineMain({
     },
     disableTelemetry: true,
   },
+  storySorts: [
+    {
+      order: [
+        'Getting started',
+        'Utilities',
+        'Contexts',
+        'Customization',
+        'Visualizations',
+        ['LineVis'],
+        'Building Blocks',
+        [
+          'VisCanvas',
+          'Interactions',
+          [
+            'DefaultInteractions',
+            'Pan',
+            'Zoom',
+            'XAxisZoom',
+            'YAxisZoom',
+            'SelectToZoom',
+            'AxialSelectToZoom',
+            'SelectionTool',
+            'AxialSelectionTool',
+          ],
+        ],
+        'Toolbar',
+        ['Toolbar', 'DomainWidget', 'Histogram'],
+        'Experimental',
+      ],
+    },
+  ],
 });

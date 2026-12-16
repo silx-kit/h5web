@@ -1,7 +1,7 @@
 pnpm-lock.yaml
 
 /apps/demo/dist/
-/apps/storybook/build/
+/apps/storybook-lib/build/
 /packages/**/dist*/
 
 /coverage/
