@@ -75,6 +75,13 @@ async function getValue(
 ): Promise<unknown> {
   const { path, type } = dataset;
 
+  if (
+    type.class === DTypeClass.Float &&
+    type.size === 16 &&
+    !('Float16Array' in globalThis)
+  ) {
+    throw new Error('Float16 datatype not supported');
+  }
   if (type.class === DTypeClass.Float && type.size === 128) {
     throw new Error('Float128 datatype not supported');
   }
