@@ -1,6 +1,6 @@
 {
   "name": "@h5web/lib",
-  "version": "20.0.0-beta.1",
+  "version": "20.0.0",
   "description": "Data visualization toolkit",
   "author": "European Synchrotron Radiation Facility",
   "license": "MIT",
