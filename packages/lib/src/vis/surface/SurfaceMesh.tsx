@@ -1,57 +1,72 @@
 import {
-  type ColorScaleType,
   type Domain,
+  type IgnoreValue,
   type NumArray,
 } from '@h5web/shared/vis-models';
 import { type NdArray } from 'ndarray';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { DoubleSide, LinearFilter } from 'three';
 
 import HeatmapMaterial from '../heatmap/HeatmapMaterial';
 import { useTextureSafeNdArray } from '../heatmap/hooks';
 import { type D3Interpolator } from '../heatmap/models';
 import { useUpdateGeometry } from '../hooks';
-import GlyphMaterial from '../line/GlyphMaterial';
-import { GlyphType } from '../line/models';
+import { type VisScaleType } from '../models';
 import SurfaceMeshGeometry from './surfaceMeshGeometry';
 
 interface Props {
-  dataArray: NdArray<NumArray>;
+  values: NdArray<NumArray>;
+  xCoords: number[];
+  yCoords: number[];
   domain: Domain;
-  scaleType: ColorScaleType;
+  scaleType: VisScaleType;
   interpolator: D3Interpolator;
-  showPoints: boolean;
+  zHeight: number;
+  ignoreValue?: IgnoreValue;
 }
 
 function SurfaceMesh(props: Props) {
-  const { dataArray, domain, interpolator, scaleType, showPoints } = props;
+  const {
+    values,
+    xCoords,
+    yCoords,
+    domain,
+    scaleType,
+    interpolator,
+    ignoreValue,
+    zHeight,
+  } = props;
 
-  const [rows, cols] = dataArray.shape;
-  const safeDataArray = useTextureSafeNdArray(dataArray);
+  const safeValues = useTextureSafeNdArray(values);
 
   const geometry = useMemo(
-    () => new SurfaceMeshGeometry({ dataArray, rows, cols }),
-    [dataArray, rows, cols],
+    () =>
+      new SurfaceMeshGeometry({
+        values,
+        xCoords,
+        yCoords,
+        domain,
+        scaleType,
+        ignoreValue,
+      }),
+    [values, xCoords, yCoords, domain, scaleType, ignoreValue],
   );
 
   useUpdateGeometry(geometry);
+  useEffect(() => () => geometry.dispose(), [geometry]);
 
+  // Geometry height is normalized and stretched by the mesh scale
   return (
-    <group position={[-cols / 2, -rows / 2, 0]}>
-      <mesh geometry={geometry}>
-        <HeatmapMaterial
-          values={safeDataArray}
-          domain={domain}
-          interpolator={interpolator}
-          scaleType={scaleType}
-          magFilter={LinearFilter}
-          side={DoubleSide}
-        />
-      </mesh>
-      <points geometry={geometry} visible={showPoints}>
-        <GlyphMaterial size={5} glyphType={GlyphType.Circle} color="black" />
-      </points>
-    </group>
+    <mesh geometry={geometry} scale={[1, 1, zHeight]}>
+      <HeatmapMaterial
+        values={safeValues}
+        domain={domain}
+        interpolator={interpolator}
+        scaleType={scaleType}
+        magFilter={LinearFilter}
+        side={DoubleSide}
+      />
+    </mesh>
   );
 }
 
