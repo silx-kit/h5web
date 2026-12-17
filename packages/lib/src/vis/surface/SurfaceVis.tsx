@@ -17,12 +17,11 @@ import {
 } from '../models';
 import R3FCanvas from '../shared/R3FCanvas';
 import { createScale, DEFAULT_DOMAIN } from '../utils';
+import SurfaceAxes, { type SurfaceAxisConfig } from './SurfaceAxes';
 import SurfaceControls from './SurfaceControls';
 import SurfaceMesh from './SurfaceMesh';
 import styles from './SurfaceVis.module.css';
 import { getCellCenters, getCoordsDomain, getFootprint } from './utils';
-
-const HEIGHT_SCALE = 0.5; // relative to longest side of footprint
 
 interface Props extends ClassStyleAttrs {
   dataArray: NdArray<NumArray>;
@@ -33,9 +32,13 @@ interface Props extends ClassStyleAttrs {
   title?: string;
   abscissaParams?: AxisParams;
   ordinateParams?: AxisParams;
+  valueLabel?: string;
   flipXAxis?: boolean;
   flipYAxis?: boolean;
   keepRatio?: boolean;
+  heightScale?: number;
+  showAxes?: boolean;
+  showGrid?: boolean;
   ignoreValue?: IgnoreValue;
 }
 
@@ -49,9 +52,13 @@ function SurfaceVis(props: PropsWithChildren<Props>) {
     title,
     abscissaParams = {},
     ordinateParams = {},
+    valueLabel,
     flipXAxis = false,
     flipYAxis = false,
     keepRatio = true,
+    heightScale = 0.5,
+    showAxes = true,
+    showGrid = true,
     ignoreValue,
     children,
     className = '',
@@ -63,8 +70,8 @@ function SurfaceVis(props: PropsWithChildren<Props>) {
     throw new Error('Expected two-dimensional array');
   }
 
-  const { value: abscissaValue } = abscissaParams;
-  const { value: ordinateValue } = ordinateParams;
+  const { label: abscissaLabel, value: abscissaValue } = abscissaParams;
+  const { label: ordinateLabel, value: ordinateValue } = ordinateParams;
   const [rows, cols] = dataArray.shape;
 
   const xCenters = useMemo(
@@ -96,6 +103,26 @@ function SurfaceVis(props: PropsWithChildren<Props>) {
     };
   }, [xCenters, yCenters, xDomain, yDomain, w, h, flipXAxis, flipYAxis]);
 
+  const abscissaConfig = useMemo<SurfaceAxisConfig>(
+    () => ({
+      domain: xDomain,
+      isIndexAxis: !abscissaValue || abscissaValue.length < cols, // see `getCellCenters`
+      label: abscissaLabel,
+      flip: flipXAxis,
+    }),
+    [xDomain, abscissaValue, cols, abscissaLabel, flipXAxis],
+  );
+
+  const ordinateConfig = useMemo<SurfaceAxisConfig>(
+    () => ({
+      domain: yDomain,
+      isIndexAxis: !ordinateValue || ordinateValue.length < rows,
+      label: ordinateLabel,
+      flip: flipYAxis,
+    }),
+    [yDomain, ordinateValue, rows, ordinateLabel, flipYAxis],
+  );
+
   const resetRef = useRef<() => void>(undefined);
 
   return (
@@ -118,8 +145,20 @@ function SurfaceVis(props: PropsWithChildren<Props>) {
               interpolator={interpolator}
               scaleType={scaleType}
               ignoreValue={ignoreValue}
-              zHeight={HEIGHT_SCALE}
+              zHeight={heightScale}
             />
+            {showAxes && (
+              <SurfaceAxes
+                footprint={[w, h]}
+                zHeight={heightScale}
+                abscissaConfig={abscissaConfig}
+                ordinateConfig={ordinateConfig}
+                valueDomain={domain}
+                valueLabel={valueLabel}
+                scaleType={scaleType}
+                showGrid={showGrid}
+              />
+            )}
             {children}
           </R3FCanvas>
           <button
