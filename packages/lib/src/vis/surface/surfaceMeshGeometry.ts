@@ -1,4 +1,3 @@
-/* eslint-disable unicorn/no-computed-property-existence-check */
 import { assertNonNull } from '@h5web/shared/guards';
 import {
   type Domain,
@@ -74,7 +73,6 @@ class SurfaceMeshGeometry
         const y = yCoords[row];
         const z = scale(value);
 
-        // Keep positions of unused vertices finite, so bounds stay valid
         const isValidXY = Number.isFinite(x) && Number.isFinite(y);
         const isValid =
           isValidXY &&
@@ -83,6 +81,7 @@ class SurfaceMeshGeometry
           !ignoreValue?.(value) &&
           Number.isFinite(z);
 
+        // Keep positions of invalid vertices finite, so computeBoundingSphere stays valid
         this.attributes.position.setXYZ(
           index,
           isValidXY ? x : 0,
@@ -100,10 +99,10 @@ class SurfaceMeshGeometry
       for (let col = 0; col < cols - 1; col += 1) {
         const index = row * cols + col;
         if (
-          !valid[index] ||
-          !valid[index + 1] ||
-          !valid[index + cols] ||
-          !valid[index + cols + 1]
+          !valid.at(index) ||
+          !valid.at(index + 1) ||
+          !valid.at(index + cols) ||
+          !valid.at(index + cols + 1)
         ) {
           continue;
         }
