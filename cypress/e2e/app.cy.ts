@@ -264,13 +264,13 @@ describe('/mock', () => {
     }
   });
 
-  it('visualize line with PCHIP interpolation', () => {
+  it('visualize line with smooth interpolation', () => {
     cy.selectExplorerNode('arrays');
     cy.selectExplorerNode('oneD');
 
     cy.getByRole('button', { name: 'More controls' }).click();
     cy.getByRole('button', { name: 'Aspect' }).click();
-    cy.findByLabelText('PCHIP').click();
+    cy.findByLabelText('Smooth').click();
     cy.waitForStableDOM();
 
     if (takeSnapshots) {
