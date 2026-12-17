@@ -8,10 +8,10 @@ import {
 import { assertDefined } from '@h5web/shared/guards';
 import { COLOR_SCALE_TYPES } from '@h5web/shared/vis-models';
 import { toTypedNdArray } from '@h5web/shared/vis-utils';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
 import ndarray from 'ndarray';
 import { LinearFilter, NearestFilter } from 'three';
 
+import preview from '../.storybook/preview';
 import FillHeight from './decorators/FillHeight';
 
 const twoD = mockValues.twoD();
@@ -24,7 +24,7 @@ const alphaArray = ndarray(
 const alphaDomain = getDomain(alphaArray);
 assertDefined(alphaDomain);
 
-const meta = {
+const meta = preview.meta({
   title: 'Visualizations/HeatmapVis',
   component: HeatmapVis,
   decorators: [FillHeight],
@@ -67,39 +67,37 @@ const meta = {
       options: [NearestFilter, LinearFilter], // ... and more https://threejs.org/docs/#api/en/constants/Textures
     },
   },
-} satisfies Meta<typeof HeatmapVis>;
+});
 
 export default meta;
-type Story = StoryObj<typeof meta>;
 
-export const Default = {} satisfies Story;
+export const Default = meta.story();
 
-export const Domain = {
+export const Domain = meta.story({
   args: {
     domain: [-400, 400],
   },
-} satisfies Story;
+});
 
-export const ColorMap = {
+export const ColorMap = meta.story({
   args: {
     colorMap: 'Rainbow',
   },
-} satisfies Story;
+});
 
-export const InvertColorMap = {
+export const InvertColorMap = ColorMap.extend({
   args: {
-    ...ColorMap.args,
     invertColorMap: true,
   },
-} satisfies Story;
+});
 
-export const Interpolator = {
+export const Interpolator = meta.story({
   args: {
     colorMap: INTERPOLATORS.BuPu,
   },
-} satisfies Story;
+});
 
-export const AxisValues = {
+export const AxisValues = meta.story({
   args: {
     abscissaParams: {
       value: Array.from(
@@ -111,9 +109,9 @@ export const AxisValues = {
       value: Array.from({ length: twoD.shape[0] + 1 }, (_, i) => -100 + 10 * i),
     },
   },
-} satisfies Story;
+});
 
-export const DescendingAxisValues = {
+export const DescendingAxisValues = meta.story({
   args: {
     abscissaParams: {
       value: Array.from(
@@ -125,31 +123,31 @@ export const DescendingAxisValues = {
       value: Array.from({ length: twoD.shape[0] + 1 }, (_, i) => -100 - 10 * i),
     },
   },
-} satisfies Story;
+});
 
-export const Alpha = {
+export const Alpha = meta.story({
   args: {
     alpha: {
       array: alphaArray,
       domain: alphaDomain,
     },
   },
-} satisfies Story;
+});
 
-export const IgnoreValue = {
+export const IgnoreValue = meta.story({
   args: {
     ignoreValue: (val) => val >= 0 && val <= 100,
   },
-} satisfies Story;
+});
 
-export const IgnoredColor = {
+export const IgnoredColor = meta.story({
   args: {
     ignoreValue: (val) => val >= 0 && val <= 100,
     ignoredColor: 'lightblue',
   },
-} satisfies Story;
+});
 
-export const TypedArray = {
+export const TypedArray = meta.story({
   args: {
     dataArray: toTypedNdArray(twoD, Float32Array),
     alpha: {
@@ -157,9 +155,9 @@ export const TypedArray = {
       domain: alphaDomain,
     },
   },
-} satisfies Story;
+});
 
-export const ChangeInteractionKeys = {
+export const ChangeInteractionKeys = meta.story({
   args: {
     interactions: {
       xAxisZoom: false,
@@ -169,4 +167,4 @@ export const ChangeInteractionKeys = {
       },
     },
   },
-} satisfies Story;
+});

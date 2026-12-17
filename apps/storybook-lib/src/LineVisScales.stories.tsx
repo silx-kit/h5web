@@ -1,57 +1,74 @@
-import { type LineVis, mockValues, ScaleType } from '@h5web/lib';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import {
+  AXIS_SCALE_TYPES,
+  getDomain,
+  LineVis,
+  mockValues,
+  ScaleType,
+} from '@h5web/lib';
 
-import LineVisStoriesMeta, { Default } from './LineVis.stories';
+import preview from '../.storybook/preview';
+import FillHeight from './decorators/FillHeight';
 
+const oneD = mockValues.oneD_linear();
 const xLog = mockValues.X_log(); // eslint-disable-line new-cap
 
-const meta = {
-  ...LineVisStoriesMeta,
+const meta = preview.meta({
   title: 'Visualizations/LineVis/Scales',
-} satisfies Meta<typeof LineVis>;
+  component: LineVis,
+  decorators: [FillHeight],
+  args: {
+    dataArray: oneD,
+    domain: undefined, // compute dynamically in `render` based on data array and scale type
+    showGrid: true,
+  },
+  argTypes: {
+    scaleType: {
+      control: { type: 'inline-radio' },
+      options: AXIS_SCALE_TYPES,
+    },
+  },
+  render: (args) => {
+    const { dataArray, scaleType } = args;
+    return (
+      <LineVis {...args} domain={getDomain(dataArray.data, { scaleType })} />
+    );
+  },
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const SymLogForY = {
-  ...Default,
+export const SymLogForY = meta.story({
   name: 'Symlog for Y',
   args: {
     scaleType: ScaleType.SymLog,
   },
-} satisfies Story;
+});
 
-export const LogForY = {
-  ...Default,
+export const LogForY = meta.story({
   name: 'Log for Y',
   args: {
     scaleType: ScaleType.Log,
   },
-} satisfies Story;
+});
 
-export const SymLogForX = {
-  ...Default,
+export const SymLogForX = meta.story({
   name: 'Symlog for X',
   args: {
     dataArray: xLog,
-    scaleType: ScaleType.SymLog,
+    abscissaParams: { scaleType: ScaleType.SymLog },
   },
-} satisfies Story;
+});
 
-export const LogForX = {
-  ...Default,
+export const LogForX = meta.story({
   name: 'Log for X',
   args: {
     dataArray: xLog,
     abscissaParams: { scaleType: ScaleType.Log },
   },
-} satisfies Story;
+});
 
-export const LogLog = {
-  ...Default,
+export const LogLog = meta.story({
   args: {
     dataArray: xLog,
     scaleType: ScaleType.Log,
     abscissaParams: { scaleType: ScaleType.Log },
   },
-} satisfies Story;
+});

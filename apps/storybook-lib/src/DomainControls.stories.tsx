@@ -1,29 +1,27 @@
-import { DomainControls } from '@h5web/lib';
+import { DomainControls, type DomainControlsProps } from '@h5web/lib';
 import { type Domain } from '@h5web/shared/vis-models';
 import { useToggle } from '@react-hookz/web';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 
+import preview from '../.storybook/preview';
 import CenterTop from './decorators/CenterTop';
 
-const meta = {
-  title: 'Toolbar/DomainControls',
-  component: DomainControls,
-  decorators: [CenterTop],
-  argTypes: {
-    sliderDomain: { control: false },
-    errors: { control: false },
-    isAutoMin: { control: false },
-    isAutoMax: { control: false },
-    isEditingMin: { control: false },
-    isEditingMax: { control: false },
-  },
-} satisfies Meta<typeof DomainControls>;
+const meta = preview
+  .type<{ args: Pick<DomainControlsProps, 'dataDomain'> }>()
+  .meta({
+    title: 'Toolbar/DomainControls',
+    decorators: [CenterTop],
+    argTypes: {
+      sliderDomain: { control: false },
+      errors: { control: false },
+      isAutoMin: { control: false },
+      isAutoMax: { control: false },
+      isEditingMin: { control: false },
+      isEditingMax: { control: false },
+    },
+  });
 
-export default meta;
-type Story = StoryObj<typeof DomainControls>;
-
-export const Default = {
+export const Default = meta.story({
   render: (args) => {
     const { dataDomain } = args;
 
@@ -40,8 +38,8 @@ export const Default = {
     return (
       <div style={{ maxWidth: '18rem' }}>
         <DomainControls
+          {...args}
           sliderDomain={sliderDomain}
-          dataDomain={dataDomain}
           errors={{}}
           isAutoMin={isAutoMin}
           isAutoMax={isAutoMax}
@@ -73,4 +71,4 @@ export const Default = {
   args: {
     dataDomain: [4, 400],
   },
-} satisfies Story;
+});

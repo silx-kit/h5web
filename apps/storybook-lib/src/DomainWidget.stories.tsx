@@ -5,12 +5,12 @@ import {
   ScaleType,
 } from '@h5web/lib';
 import { COLOR_SCALE_TYPES } from '@h5web/shared/vis-models';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
+import preview from '../.storybook/preview';
 import CenterTop from './decorators/CenterTop';
 
-const meta = {
+const meta = preview.meta({
   title: 'Toolbar/DomainWidget',
   component: DomainWidget,
   decorators: [CenterTop],
@@ -25,12 +25,9 @@ const meta = {
       options: COLOR_SCALE_TYPES,
     },
   },
-} satisfies Meta<typeof DomainWidget>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default = {
+export const Default = meta.story({
   render: (args) => {
     const { customDomain: initialDomain, ...otherArgs } = args;
     const [domain, setDomain] = useState<CustomDomain>(initialDomain);
@@ -47,69 +44,55 @@ export const Default = {
     dataDomain: [4, 400],
     scaleType: ScaleType.Linear,
   },
-} satisfies Story;
+});
 
-export const WithError = {
-  ...Default,
+export const WithError = Default.extend({
   args: {
-    ...Default.args,
-    customDomain: [20, 10], // Putting a higher min
+    customDomain: [20, 10], // higher min
   },
-} satisfies Story;
+});
 
-export const Disabled = {
-  ...Default,
+export const Disabled = Default.extend({
   args: {
-    ...Default.args,
     disabled: true,
   },
-} satisfies Story;
+});
 
-export const Histogram = {
-  ...Default,
+export const Histogram = Default.extend({
   args: {
-    ...Default.args,
     histogram: {
       values: [130, 92, 76, 68, 60, 52, 50, 26],
       bins: [4, 53.5, 103, 152.5, 202, 251.5, 301, 350.5, 400],
     },
   },
-} satisfies Story;
+});
 
-export const HistogramBiggerThanDataDomain = {
-  ...Default,
+export const HistogramBiggerThanDataDomain = Histogram.extend({
   args: {
-    ...Histogram.args,
     dataDomain: [100, 300],
   },
-} satisfies Story;
+});
 
-export const HistogramWithInterpolator = {
-  ...Default,
+export const HistogramWithInterpolator = Histogram.extend({
   args: {
-    ...Histogram.args,
     histogram: {
-      ...Histogram.args.histogram,
+      ...Histogram.input.args.histogram,
       interpolator: getInterpolator('Blues', true),
     },
   },
-} satisfies Story;
+});
 
-export const HistogramWithoutLeftAxis = {
-  ...Default,
+export const HistogramWithoutLeftAxis = HistogramWithInterpolator.extend({
   args: {
-    ...HistogramWithInterpolator.args,
     histogram: {
-      ...HistogramWithInterpolator.args.histogram,
+      ...HistogramWithInterpolator.input.args.histogram,
       showLeftAxis: false,
     },
   },
-} satisfies Story;
+});
 
-export const TypedHistogram = {
-  ...Default,
+export const TypedHistogram = Default.extend({
   args: {
-    ...Default.args,
     histogram: {
       values: new Int32Array([26, 50, 52, 60, 68, 76, 92, 130]),
       bins: new Float32Array([
@@ -117,4 +100,4 @@ export const TypedHistogram = {
       ]),
     },
   },
-} satisfies Story;
+});

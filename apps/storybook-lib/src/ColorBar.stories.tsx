@@ -1,20 +1,15 @@
-import {
-  ColorBar,
-  type ColorBarProps,
-  getInterpolator,
-  ScaleType,
-} from '@h5web/lib';
+import { ColorBar, getInterpolator, ScaleType } from '@h5web/lib';
 import { COLOR_SCALE_TYPES } from '@h5web/shared/vis-models';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
 
+import preview from '../.storybook/preview';
 import FillHeight from './decorators/FillHeight';
 
-export interface StoryProps extends ColorBarProps {
+export interface StoryProps {
   domainMin: number;
   domainMax: number;
 }
 
-const meta = {
+const meta = preview.type<{ args: StoryProps }>().meta({
   title: 'Building Blocks/ColorBar',
   component: ColorBar,
   decorators: [
@@ -25,6 +20,9 @@ const meta = {
     ),
     FillHeight,
   ],
+  args: {
+    domain: undefined,
+  },
   argTypes: {
     domain: { control: false },
     domainMin: {
@@ -38,13 +36,9 @@ const meta = {
       options: COLOR_SCALE_TYPES,
     },
   },
-} satisfies Meta<StoryProps>;
+});
 
-export default meta;
-
-type Story = StoryObj<StoryProps>;
-
-export const Default = {
+export const Default = meta.story({
   render: (args) => {
     const { domainMin: min, domainMax: max, ...colorBarArgs } = args;
     return <ColorBar {...colorBarArgs} domain={[min, max]} />;
@@ -55,69 +49,68 @@ export const Default = {
     scaleType: ScaleType.Linear,
     interpolator: getInterpolator('Viridis'),
   },
-} satisfies Story;
+});
 
-export const Interpolator = {
-  ...Default,
+export const Interpolator = Default.extend({
   args: {
-    ...Default.args,
     interpolator: getInterpolator('Blues'),
   },
-} satisfies Story;
+});
 
-export const InvertedInterpolator = {
-  ...Default,
+export const InvertedInterpolator = Default.extend({
   args: {
-    ...Default.args,
     interpolator: getInterpolator('Viridis', true),
   },
-} satisfies Story;
+});
 
-export const WithBounds = {
-  ...Default,
+export const WithBounds = Default.extend({
   args: {
-    ...Default.args,
     domainMin: -235.111,
     domainMax: 98_765,
     withBounds: true,
   },
-} satisfies Story;
+});
 
-export const LogScale = {
-  ...Default,
+export const LogScale = Default.extend({
   args: {
-    ...Default.args,
     scaleType: ScaleType.Log,
   },
-} satisfies Story;
+});
 
-export const NegativeLogScale = {
-  ...Default,
+export const NegativeLogScale = LogScale.extend({
   name: 'Log Scale with negative domain',
   args: {
-    ...Default.args,
-    scaleType: ScaleType.Log,
     domainMin: -10,
     domainMax: -1,
   },
-} satisfies Story;
+});
 
-export const SymLogScale = {
-  ...Default,
+export const SymLogScale = Default.extend({
   args: {
-    ...Default.args,
     scaleType: ScaleType.SymLog,
     domainMin: -6,
     domainMax: 6,
   },
-} satisfies Story;
+});
 
-export const EmptyDomain = {
-  ...Default,
+export const EmptyDomain = Default.extend({
   args: {
-    ...Default.args,
     domainMin: 0,
     domainMax: 0,
     withBounds: true,
   },
-} satisfies Story;
+});
+
+export const Horizontal = Default.extend({
+  args: {
+    horizontal: true,
+  },
+});
+
+export const HorizontalWithBounds = Horizontal.extend({
+  args: {
+    domainMin: -235.111,
+    domainMax: 98_765,
+    withBounds: true,
+  },
+});

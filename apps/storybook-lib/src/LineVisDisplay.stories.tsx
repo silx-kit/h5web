@@ -6,45 +6,56 @@ import {
   mockValues,
 } from '@h5web/lib';
 import { formatTooltipVal } from '@h5web/shared/vis-utils';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
 
-import LineVisStoriesMeta, { Default } from './LineVis.stories';
+import preview from '../.storybook/preview';
+import FillHeight from './decorators/FillHeight';
 
+const oneD = mockValues.oneD_linear();
+const domain = getDomain(oneD.data);
 const linOneD = mockValues.oneD_linear();
-const domain = getDomain(linOneD.data);
 
-const meta = {
-  ...LineVisStoriesMeta,
+const meta = preview.meta({
   title: 'Visualizations/LineVis/Display',
-} satisfies Meta<typeof LineVis>;
+  component: LineVis,
+  decorators: [FillHeight],
+  args: {
+    dataArray: oneD,
+    domain,
+    curveType: CurveType.LineOnly,
+    showGrid: true,
+  },
+  argTypes: {
+    curveType: {
+      control: { type: 'inline-radio' },
+      options: [
+        CurveType.LineOnly,
+        CurveType.GlyphsOnly,
+        CurveType.LineAndGlyphs,
+      ],
+    },
+  },
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Glyphs = {
-  ...Default,
+export const Glyphs = meta.story({
   args: {
     curveType: CurveType.GlyphsOnly,
   },
-} satisfies Story;
+});
 
-export const LineAndGlyphs = {
-  ...Default,
+export const LineAndGlyphs = meta.story({
   name: 'Line & Glyphs',
   args: {
     curveType: CurveType.LineAndGlyphs,
   },
-} satisfies Story;
+});
 
-export const NoGrid = {
-  ...Default,
+export const NoGrid = meta.story({
   args: {
     showGrid: false,
   },
-} satisfies Story;
+});
 
-export const CustomTooltip = {
-  ...Default,
+export const CustomTooltip = meta.story({
   args: {
     abscissaParams: {
       value: Array.from({ length: linOneD.size }, (_, i) => -10 + 0.5 * i),
@@ -63,24 +74,22 @@ export const CustomTooltip = {
       );
     },
   },
-} satisfies Story;
+});
 
-export const WithTitle = {
-  ...Default,
+export const WithTitle = meta.story({
   args: {
     title: 'A simple curve',
   },
-} satisfies Story;
+});
 
-export const WithAxisLabels = {
-  ...Default,
+export const WithAxisLabels = meta.story({
   args: {
     abscissaParams: { label: 'Time' },
     ordinateLabel: 'Position',
   },
-} satisfies Story;
+});
 
-export const WithAnnotation = {
+export const WithAnnotation = meta.story({
   render: (args) => (
     <LineVis {...args}>
       <Annotation x={30} y={10} style={{ width: '100px' }}>
@@ -88,7 +97,4 @@ export const WithAnnotation = {
       </Annotation>
     </LineVis>
   ),
-  args: {
-    domain,
-  },
-} satisfies Story;
+});

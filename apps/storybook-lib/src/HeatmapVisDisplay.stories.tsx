@@ -1,71 +1,84 @@
 import {
   Annotation,
   DefaultInteractions,
+  getDomain,
   HeatmapVis,
   mockValues,
 } from '@h5web/lib';
 import { formatTooltipVal } from '@h5web/shared/vis-utils';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
 
-import HeatmapVisStoriesMeta from './HeatmapVis.stories';
+import preview from '../.storybook/preview';
+import FillHeight from './decorators/FillHeight';
 
-const { dataArray } = HeatmapVisStoriesMeta.args;
+const twoD = mockValues.twoD();
+const domain = getDomain(twoD.data);
 const asymTwoD = mockValues.twoD_asym();
 
-const meta = {
-  ...HeatmapVisStoriesMeta,
+const meta = preview.meta({
   title: 'Visualizations/HeatmapVis/Display',
-} satisfies Meta<typeof HeatmapVis>;
+  component: HeatmapVis,
+  decorators: [FillHeight],
+  args: {
+    dataArray: twoD,
+    domain,
+    aspect: 'equal',
+    showGrid: true,
+  },
+  argTypes: {
+    dataArray: { control: false },
+    aspect: {
+      control: { type: 'inline-radio' },
+      options: ['auto', 'equal', 0.25],
+    },
+  },
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const AutoAspectRatio = {
+export const AutoAspectRatio = meta.story({
   args: {
     aspect: 'auto',
   },
-} satisfies Story;
+});
 
-export const CustomAspectRatio = {
+export const CustomAspectRatio = meta.story({
   args: {
     aspect: 0.25,
   },
-} satisfies Story;
+});
 
-export const FlipXAxis = {
+export const FlipXAxis = meta.story({
   args: {
     dataArray: asymTwoD,
     flipXAxis: true,
   },
-} satisfies Story;
+});
 
-export const FlipYAxis = {
+export const FlipYAxis = meta.story({
   args: {
     dataArray: asymTwoD,
     flipYAxis: true,
   },
-} satisfies Story;
+});
 
-export const NoGrid = {
+export const NoGrid = meta.story({
   args: {
     showGrid: false,
   },
-} satisfies Story;
+});
 
-export const CustomTooltip = {
+export const CustomTooltip = meta.story({
   args: {
     abscissaParams: {
-      value: Array.from({ length: dataArray.shape[1] }, (_, i) => 100 + 10 * i),
+      value: Array.from({ length: twoD.shape[1] }, (_, i) => 100 + 10 * i),
     },
     ordinateParams: {
-      value: Array.from({ length: dataArray.shape[0] }, (_, i) => -5 + 0.5 * i),
+      value: Array.from({ length: twoD.shape[0] }, (_, i) => -5 + 0.5 * i),
     },
     renderTooltip: (data) => {
       const { abscissa, ordinate, xi, yi, x, y } = data;
       return (
         <>
           <div>
-            <strong>{`value = ${dataArray.get(yi, xi)}`}</strong>
+            <strong>{`value = ${twoD.get(yi, xi)}`}</strong>
           </div>
           <div>{`abscissa = ${abscissa}, ordinate = ${ordinate}`}</div>
           <div>{`xi = ${xi}, yi = ${yi}`}</div>
@@ -74,9 +87,9 @@ export const CustomTooltip = {
       );
     },
   },
-} satisfies Story;
+});
 
-export const WheelCapture = {
+export const WheelCapture = meta.story({
   decorators: [
     (VisCanvasStory) => (
       <>
@@ -87,22 +100,22 @@ export const WheelCapture = {
       </>
     ),
   ],
-} satisfies Story;
+});
 
-export const WithTitle = {
+export const WithTitle = meta.story({
   args: {
     title: 'Pretty colors',
   },
-} satisfies Story;
+});
 
-export const WithAxisLabels = {
+export const WithAxisLabels = meta.story({
   args: {
     abscissaParams: { label: 'Latitude' },
     ordinateParams: { label: 'Longitude' },
   },
-} satisfies Story;
+});
 
-export const WithAnnotation = {
+export const WithAnnotation = meta.story({
   render: (args) => (
     <HeatmapVis {...args}>
       <DefaultInteractions />
@@ -119,4 +132,4 @@ export const WithAnnotation = {
       </Annotation>
     </HeatmapVis>
   ),
-} satisfies Story;
+});
