@@ -21,7 +21,7 @@ const LineMaterial = extend(ThreeLineMaterial);
 const GEOMETRIES = {
   [Interpolation.Linear]: LineGeometry,
   [Interpolation.Constant]: LineConstantGeometry,
-  [Interpolation.Pchip]: LinePchipGeometry,
+  [Interpolation.Smooth]: LinePchipGeometry,
 };
 
 interface Props extends ComponentProps<typeof Line2> {

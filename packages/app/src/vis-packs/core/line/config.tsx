@@ -70,7 +70,7 @@ function createLineConfigStore() {
       }),
       {
         name: 'h5web:line',
-        version: 8,
+        version: 9,
       },
     ),
   );
