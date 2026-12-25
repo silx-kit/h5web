@@ -1,4 +1,10 @@
-import { isNumericType } from '@h5web/shared/guards';
+import {
+  isArrayOrVlenType,
+  isComplexType,
+  isCompoundType,
+  isFloatType,
+  isNumericType,
+} from '@h5web/shared/guards';
 import { H5T_CLASS, H5T_SIGN } from '@h5web/shared/h5t';
 import {
   type Attribute,
@@ -243,4 +249,75 @@ export function h5groveSafeTypedArrayFromDType(
   }
 
   return undefined;
+}
+
+/*
+ * JSON can't represent `NaN` and `Infinity`, so h5grove sends `null` instead.
+ * Left as is, `null` is formatted as `0` or fails validation ("Expected number").
+ * `NaN` and `Infinity` can no longer be told apart, so both become `NaN`.
+ * Arrays are modified in place, as there may be millions of them.
+ */
+export function restoreNaN(
+  value: unknown,
+  type: DType,
+  isScalar: boolean, // scalar dataset or selection
+): unknown {
+  // With `flatten=true`, h5grove flattens the dimensions of array types as well
+  if (type.class === DTypeClass.Array) {
+    return restoreNaN(value, type.base, false);
+  }
+
+  const restore = createNaNRestorer(type);
+  if (!restore) {
+    return value;
+  }
+
+  return isScalar ? restore(value) : restoreItems(value, () => restore);
+}
+
+type Restorer = (val: unknown) => unknown;
+
+function createNaNRestorer(type: DType, depth = 0): Restorer | undefined {
+  if (depth > 0) {
+    const restore = createNaNRestorer(type, depth - 1);
+    return restore && ((val) => restoreItems(val, () => restore));
+  }
+
+  if (isFloatType(type)) {
+    return (val) => (val === null ? Number.NaN : val);
+  }
+
+  if (isComplexType(type) || isCompoundType(type)) {
+    const restorers = (
+      isComplexType(type)
+        ? [type.realType, type.imagType]
+        : [...type.fields.values()]
+    ).map((memberType) => createNaNRestorer(memberType));
+
+    return restorers.some(Boolean)
+      ? (val) => restoreItems(val, (i) => restorers[i])
+      : undefined;
+  }
+
+  if (isArrayOrVlenType(type)) {
+    return createNaNRestorer(type.base, 'dims' in type ? type.dims.length : 1);
+  }
+
+  return undefined;
+}
+
+function restoreItems(
+  value: unknown,
+  getRestorer: (index: number) => Restorer | undefined,
+): unknown {
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i += 1) {
+      const restore = getRestorer(i);
+      if (restore) {
+        value[i] = restore(value[i]); // eslint-disable-line no-param-reassign
+      }
+    }
+  }
+
+  return value;
 }

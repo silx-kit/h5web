@@ -18,7 +18,7 @@ import {
 import { describe, expect, it } from 'vitest';
 
 import { type H5GroveType } from './models';
-import { parseDType } from './utils';
+import { parseDType, restoreNaN } from './utils';
 
 describe('parseDType', () => {
   it('should convert integer types', () => {
@@ -131,5 +131,96 @@ describe('parseDType', () => {
     expect(
       parseDType({ class: 100, size: 1 } as unknown as H5GroveType),
     ).toStrictEqual(unknownType());
+  });
+});
+
+// Values as returned by h5grove with `flatten=true`
+describe('restoreNaN', () => {
+  const float = floatType(64);
+  const compound = compoundType([
+    ['int', intType()],
+    ['float', float],
+    ['str', strType()],
+  ]);
+
+  it('should replace `null` with `NaN` in float fields of compound', () => {
+    expect(restoreNaN([1, null, 'foo'], compound, true)).toStrictEqual([
+      1,
+      NaN,
+      'foo',
+    ]);
+    expect(
+      restoreNaN(
+        [
+          [1, null, 'foo'],
+          [2, -0, 'bar'],
+        ],
+        compound,
+        false,
+      ),
+    ).toStrictEqual([
+      [1, NaN, 'foo'],
+      [2, -0, 'bar'],
+    ]);
+  });
+
+  it('should ignore other fields', () => {
+    expect(restoreNaN([null, null, null], compound, true)).toStrictEqual([
+      null,
+      NaN,
+      null,
+    ]);
+    expect(restoreNaN([null], strType(), false)).toStrictEqual([null]);
+  });
+
+  it('should support complex', () => {
+    const cplx = cplxType(float);
+    expect(restoreNaN([1, null], cplx, true)).toStrictEqual([1, NaN]);
+    expect(restoreNaN([[null, 1]], cplx, false)).toStrictEqual([[NaN, 1]]);
+  });
+
+  it('should support vlen', () => {
+    const vlen = vlenType(float);
+    expect(restoreNaN([null], vlen, true)).toStrictEqual([NaN]);
+    expect(restoreNaN([[1, null], [null]], vlen, false)).toStrictEqual([
+      [1, NaN],
+      [NaN],
+    ]);
+  });
+
+  it('should support array types, which h5grove flattens', () => {
+    const floats = arrayType(float, [2, 2]);
+    expect(restoreNaN([1, null, null, 4], floats, true)).toStrictEqual([
+      1,
+      NaN,
+      NaN,
+      4,
+    ]);
+
+    const compounds = arrayType(compoundType([['x', float]]), [2]);
+    expect(restoreNaN([[1], [null]], compounds, true)).toStrictEqual([
+      [1],
+      [NaN],
+    ]);
+    expect(restoreNaN([[1], [null]], compounds, false)).toStrictEqual([
+      [1],
+      [NaN],
+    ]);
+  });
+
+  it('should support array types in compound, which remain nested', () => {
+    const nested = compoundType([['arr', arrayType(float, [2, 2])]]);
+    const value = [
+      [
+        [1, null],
+        [null, 4],
+      ],
+    ];
+    expect(restoreNaN(value, nested, true)).toStrictEqual([
+      [
+        [1, NaN],
+        [NaN, 4],
+      ],
+    ]);
   });
 });
