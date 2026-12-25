@@ -1482,7 +1482,7 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
     },
     "value": [
       0,
-      null,
+      NaN,
     ],
   },
   {
@@ -1636,12 +1636,12 @@ exports[`test file \`sample.h5\` matches snapshot 1`] = `
     "value": [
       [
         1,
-        null,
+        NaN,
         "foo",
       ],
       [
         2,
-        null,
+        NaN,
         "bar",
       ],
       [

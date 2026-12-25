@@ -17,6 +17,7 @@ import {
   type ExportFormat,
   type ExportURL,
 } from '@h5web/shared/vis-models';
+import { SCALAR_SELECTION_REGEXP } from '@h5web/shared/vis-utils';
 
 import { DataProviderApi } from '../api';
 import { type OnProgress } from '../models';
@@ -36,6 +37,7 @@ import {
   h5groveSafeTypedArrayFromDType,
   isH5GroveErrorResponse,
   parseEntity,
+  restoreNaN,
 } from './utils';
 
 const SUPPORTED_EXPORT_FORMATS = new Set<ExportFormat>(['npy', 'tiff']);
@@ -110,7 +112,11 @@ export class H5GroveApi extends DataProviderApi {
       const params = { ...baseParams, flatten: 'true' };
       const buffer = await this.fetcher(url, params, opts);
 
-      return toJSON(buffer);
+      const isScalar =
+        hasScalarShape(dataset) ||
+        (!!selection && SCALAR_SELECTION_REGEXP.test(selection));
+
+      return restoreNaN(toJSON(buffer), type, isScalar);
     } catch (error) {
       throw this.wrapH5GroveError(error, path) || error;
     }
