@@ -227,8 +227,9 @@ export function getValueToIndexScale(
   values: NumArray,
   switchAtMidpoints?: boolean,
 ): ScaleThreshold<number, number> {
+  // `Array.from` returns a plain array, so midpoints of integer typed arrays are not truncated
   const rawThresholds = switchAtMidpoints
-    ? values.map((_, i) => values[i - 1] + (values[i] - values[i - 1]) / 2) // Shift the thresholds for the switch from i-1 to i to happen between values[i-1] and values[i]
+    ? Array.from(values, (val, i) => values[i - 1] + (val - values[i - 1]) / 2) // Shift the thresholds for the switch from i-1 to i to happen between values[i-1] and values[i]
     : values; // Else, the switch from i-1 to i will happen at values[i]
 
   // First threshold (going from 0 to 1) should be for the second value. Scaling the first value should return at 0.
