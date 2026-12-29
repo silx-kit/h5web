@@ -295,6 +295,16 @@ describe('getValueToIndexScale', () => {
     expect(scale(100)).toBe(2);
   });
 
+  it('should not truncate midpoints of integer typed arrays', () => {
+    const scale = getValueToIndexScale(Int32Array.from([0, 1, 2]), true);
+
+    expect(scale(0)).toBe(0);
+    expect(scale(0.4)).toBe(0);
+    expect(scale(0.5)).toBe(1);
+    expect(scale(1.4)).toBe(1);
+    expect(scale(1.5)).toBe(2);
+  });
+
   it('should create threshold scale from descending values to indices', () => {
     const scale = getValueToIndexScale([30, 20, 10]);
 
